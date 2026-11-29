@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#eef3f8">
+<title>まいにち四択</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one narrow column (max 560px), one task per screen, big tap targets, thumb-reachable bottom actions */
+:root {
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --ink: #1d2a3a;
+  --muted: #5a6b80;
+  --line: #d3dde8;
+  --accent: #2463c9;
+  --accent-ink: #ffffff;
+  --accent-soft: #dce8fb;
+  --good: #1f8a53;
+  --good-soft: #def4e7;
+  --miss: #c25a12;
+  --miss-soft: #fdeadb;
+  --star: #e0a400;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-display: "Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", system-ui, sans-serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1722; --surface: #18222f; --ink: #e8eef5; --muted: #9aabbe; --line: #2c3a4b;
+    --accent: #6ea3ff; --accent-ink: #0b1420; --accent-soft: #1e3150;
+    --good: #5fd08f; --good-soft: #163626; --miss: #f0a066; --miss-soft: #3a2414; --star: #f4c542;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #18222f; --ink: #e8eef5; --muted: #9aabbe; --line: #2c3a4b;
+  --accent: #6ea3ff; --accent-ink: #0b1420; --accent-soft: #1e3150;
+  --good: #5fd08f; --good-soft: #163626; --miss: #f0a066; --miss-soft: #3a2414; --star: #f4c542;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.65;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 560px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 28px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.35; text-wrap: balance; }
+h1 { font-size: 1.55rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.brand small { color: var(--muted); font-size: .8rem; }
+.link-btn {
+  white-space: nowrap; background: none; border: 0; color: var(--accent); padding: 10px 4px; min-height: 44px;
+  font-size: .92rem; font-weight: 600;
+}
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 56px; padding: 12px 18px; border-radius: var(--r);
+  border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 1.05rem;
+}
+.btn.ghost { background: var(--surface); color: var(--accent); }
+.btn.quiet { background: transparent; border-color: var(--line); color: var(--ink); font-weight: 600; }
+.btn.small { min-height: 44px; width: auto; font-size: .92rem; padding: 8px 14px; }
+.btn.danger { border-color: var(--miss); color: var(--miss); background: var(--surface); }
+.btn:disabled { opacity: .5; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > .btn { flex: 1 1 140px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.muted { color: var(--muted); }
+.fine { font-size: .85rem; color: var(--muted); }
+.chip {
+  display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+  padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+}
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-btn {
+  min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--surface); font-weight: 600; font-size: .92rem;
+}
+.chip-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+
+.set-card { display: flex; flex-direction: column; gap: 6px; }
+.set-card .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.set-card .btn { margin-top: 6px; }
+
+/* quiz */
+.progress { display: flex; flex-direction: column; gap: 6px; }
+.progress .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .92rem; color: var(--muted); }
+.progress .count { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+.bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
+.streak { color: var(--star); font-weight: 700; font-size: .9rem; min-height: 1.4em; }
+.question { font-size: 1.2rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.choice {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  width: 100%; min-height: 60px; padding: 12px 14px; border-radius: var(--r);
+  border: 2px solid var(--line); background: var(--surface); font-size: 1.05rem; font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.choice .mark {
+  flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-size: .95rem;
+}
+.choice .txt { flex: 1 1 auto; min-width: 0; }
+.choice:not(:disabled):active { border-color: var(--accent); }
+.choice:disabled { cursor: default; opacity: 1; }
+.choice.is-correct { border-color: var(--good); background: var(--good-soft); }
+.choice.is-correct .mark { background: var(--good); color: var(--surface); }
+.choice.is-wrong { border-color: var(--miss); background: var(--miss-soft); }
+.choice.is-wrong .mark { background: var(--miss); color: var(--surface); }
+.choice.is-dim { opacity: .55; }
+.hint-box { border-left: 4px solid var(--star); padding: 4px 0 4px 12px; }
+.feedback { border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.feedback.good { background: var(--good-soft); }
+.feedback.miss { background: var(--miss-soft); }
+.feedback .verdict { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+.feedback.good .verdict { color: var(--good); }
+.feedback.miss .verdict { color: var(--miss); }
+.next-area { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* result */
+.score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.score b { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+.score span { color: var(--muted); }
+.stars { font-size: 1.6rem; letter-spacing: .1em; color: var(--star); }
+.miss-item { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.miss-item:first-of-type { border-top: 0; padding-top: 0; }
+.ans { font-weight: 700; color: var(--good); }
+
+/* manage */
+textarea {
+  width: 100%; min-height: 140px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg);
+  padding: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.5;
+}
+.file-label { position: relative; overflow: hidden; }
+.file-label input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.msg { border-radius: 10px; padding: 10px 12px; font-size: .92rem; overflow-wrap: anywhere; }
+.msg.ok { background: var(--good-soft); color: var(--ink); }
+.msg.err { background: var(--miss-soft); color: var(--ink); }
+.msg ul { margin: 6px 0 0; padding-left: 1.2em; }
+.manage-item { display: flex; align-items: center; gap: 10px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; }
+.manage-item:first-child { border-top: 0; padding-top: 0; }
+.manage-item .info { min-width: 0; overflow-wrap: anywhere; }
+.notice { background: var(--miss-soft); border-radius: 10px; padding: 10px 12px; font-size: .88rem; }
+.fatal { padding: 24px 16px; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+
+
+<div id="app" class="wrap" aria-live="polite">
+  <p class="muted">読み込み中…</p>
+</div>
+<noscript><p style="padding:16px">このアプリを使うには JavaScript を有効にしてください。</p></noscript>
+
+<script type="application/json" id="sample-data">{"schemaVersion":"1.0","setId":"sample-g5-social-agriculture","title":"日本の農業（おためし）","grade":5,"subject":"社会","unit":"日本の農業","questions":[{"id":"q001","type":"single_choice","difficulty":"basic","prompt":"広い土地を生かした大規模な畑作が盛んな地域はどこですか？","choices":[{"id":"a","text":"北海道の十勝平野"},{"id":"b","text":"東京都心"},{"id":"c","text":"富士山の山頂付近"},{"id":"d","text":"大阪市の中心部"}],"correctChoiceId":"a","explanation":"十勝平野は平らで広い土地が続くので、大型の機械を使って小麦やじゃがいも、てんさいなどを大規模に育てています。","hints":["広い平野があって、畑が地平線まで続くような地域を考えよう。"]},{"id":"q002","type":"single_choice","difficulty":"basic","prompt":"米の生産量が全国でもっとも多い都道府県はどこですか？","choices":[{"id":"a","text":"沖縄県"},{"id":"b","text":"新潟県"},{"id":"c","text":"東京都"},{"id":"d","text":"香川県"}],"correctChoiceId":"b","explanation":"新潟県は越後平野が広く、雪どけ水が豊富で、夏は昼と夜の気温差が大きいので米づくりに向いています。","hints":["日本海側にあって、冬に雪がたくさん降る県だよ。","「コシヒカリ」で有名な県を思い出そう。"]},{"id":"q003","type":"single_choice","difficulty":"standard","prompt":"宮崎平野や高知平野で盛んな、冬でも暖かい気候を生かして野菜を早い時期に育てて出荷する栽培方法を何といいますか？","choices":[{"id":"a","text":"抑制栽培"},{"id":"b","text":"輪作"},{"id":"c","text":"促成栽培"},{"id":"d","text":"二期作"}],"correctChoiceId":"c","explanation":"「促成」は成長をうながす、という意味です。ほかの産地の野菜が少ない時期に出荷できるので、高い値段で売れます。","hints":["「早く育てる」ことを表す漢字が入っているよ。"]},{"id":"q004","type":"single_choice","difficulty":"standard","prompt":"群馬県の嬬恋村などで、夏でも涼しい高原の気候を生かして、キャベツをほかの産地より遅い時期に出荷する栽培方法を何といいますか？","choices":[{"id":"a","text":"抑制栽培"},{"id":"b","text":"促成栽培"},{"id":"c","text":"近郊農業"},{"id":"d","text":"二毛作"}],"correctChoiceId":"a","explanation":"成長をおさえて（抑制して）出荷の時期を遅らせるので「抑制栽培」です。暑さに弱いキャベツやレタスを、夏に出荷できます。","hints":["前の問題の「早く出荷する」とは反対の考え方だよ。"]},{"id":"q005","type":"single_choice","difficulty":"basic","prompt":"りんごの生産量が全国でもっとも多い都道府県はどこですか？","choices":[{"id":"a","text":"和歌山県"},{"id":"b","text":"鹿児島県"},{"id":"c","text":"千葉県"},{"id":"d","text":"青森県"}],"correctChoiceId":"d","explanation":"りんごは涼しい気候でよく育つ果物です。青森県は全国のりんごの半分以上をつくっています。","hints":["りんごは涼しいところが好きな果物だよ。本州のいちばん北を見てみよう。"]},{"id":"q006","type":"single_choice","difficulty":"standard","prompt":"大都市の近くで、新鮮な野菜や花などを育てて、短い時間で都市に出荷する農業を何といいますか？","choices":[{"id":"a","text":"高原農業"},{"id":"b","text":"近郊農業"},{"id":"c","text":"酪農"},{"id":"d","text":"促成栽培"}],"correctChoiceId":"b","explanation":"都市の「近く（近郊）」で行うので近郊農業です。輸送にかかる時間や費用が少なく、新鮮なまま届けられます。千葉県や茨城県などで盛んです。","hints":["「都市の近く」を表す言葉が名前に入っているよ。"]}]}</script>
+<script>
+(function () {
+  "use strict";
+  var STORE_KEY = "mainichi-yontaku.sets.v1";
+  var SUPPORTED_MAJOR = "1";
+  var app = document.getElementById("app");
+
+  /* ---------- small DOM helper (data is always set as text, never as HTML) ---------- */
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === "text") el.textContent = v;
+        else if (k === "class") el.className = v;
+        else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? "" : v);
+      }
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) { for (var j = 0; j < c.length; j++) if (c[j]) el.appendChild(c[j]); }
+      else if (typeof c === "string") el.appendChild(document.createTextNode(c));
+      else el.appendChild(c);
+    }
+    return el;
+  }
+  function render(nodes) {
+    app.textContent = "";
+    for (var i = 0; i < nodes.length; i++) if (nodes[i]) app.appendChild(nodes[i]);
+    window.scrollTo(0, 0);
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function isNonEmptyString(v) { return typeof v === "string" && v.trim() !== ""; }
+
+  /* ---------- validation ---------- */
+  var DIFFICULTIES = { basic: "きほん", standard: "ひょうじゅん", advanced: "おうよう" };
+
+  function cleanJsonText(text) {
+    var t = String(text || "").replace(/^﻿/, "").trim();
+    // ChatGPT の回答をそのまま貼った場合に備えて ```json ... ``` の囲みだけ外す
+    var m = t.match(/^```[a-zA-Z]*\s*\n([\s\S]*?)\n?```$/);
+    if (m) t = m[1].trim();
+    return t;
+  }
+
+  function validateSet(raw, label) {
+    var errs = [];
+    var where = label ? label + "：" : "";
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return { errors: [where + "問題セットは { } で囲まれたオブジェクトにしてください。"] };
+    }
+    var sv = raw.schemaVersion;
+    if (sv === undefined) errs.push(where + "schemaVersion がありません（\"1.0\" を入れてください）。");
+    else if (String(sv).split(".")[0] !== SUPPORTED_MAJOR) errs.push(where + "schemaVersion \"" + sv + "\" にはまだ対応していません（対応しているのは 1.x）。");
+    if (!isNonEmptyString(raw.setId)) errs.push(where + "setId がないか空です。");
+    if (!isNonEmptyString(raw.title)) errs.push(where + "title がないか空です。");
+    if (!isNonEmptyString(raw.subject)) errs.push(where + "subject（教科）がないか空です。");
+    if (raw.unit != null && typeof raw.unit !== "string") errs.push(where + "unit は文字列にしてください。");
+    if (raw.grade != null && (typeof raw.grade !== "number" || raw.grade < 1 || raw.grade > 12)) errs.push(where + "grade は 1〜12 の数字にしてください。");
+    if (!Array.isArray(raw.questions)) {
+      errs.push(where + "questions（問題の一覧）が配列になっていません。");
+      return { errors: errs };
+    }
+    if (raw.questions.length === 0) errs.push(where + "questions が空です。問題を1問以上入れてください。");
+
+    var seenQ = {};
+    var questions = [];
+    raw.questions.forEach(function (q, i) {
+      var qw = where + (i + 1) + "問目" + (q && isNonEmptyString(q.id) ? "（id: " + q.id + "）" : "") + "：";
+      if (!q || typeof q !== "object" || Array.isArray(q)) { errs.push(qw + "問題が { } のオブジェクトになっていません。"); return; }
+      if (!isNonEmptyString(q.id)) errs.push(qw + "id がないか空です。");
+      else if (seenQ[q.id]) errs.push(qw + "id \"" + q.id + "\" がほかの問題と重複しています。");
+      else seenQ[q.id] = true;
+      if (q.type !== "single_choice") errs.push(qw + "type \"" + q.type + "\" には未対応です（いまは \"single_choice\" のみ）。");
+      if (!isNonEmptyString(q.prompt)) errs.push(qw + "prompt（問題文）がないか空です。");
+      if (q.difficulty != null && !DIFFICULTIES[q.difficulty]) errs.push(qw + "difficulty は basic / standard / advanced のどれかにしてください。");
+      if (!isNonEmptyString(q.explanation)) errs.push(qw + "explanation（解説）がないか空です。");
+      if (q.hints != null && (!Array.isArray(q.hints) || q.hints.some(function (s) { return !isNonEmptyString(s); }))) errs.push(qw + "hints は文字列の配列にしてください。");
+      var ids = {};
+      if (!Array.isArray(q.choices) || q.choices.length !== 4) {
+        errs.push(qw + "choices（選択肢）はちょうど4つにしてください。");
+      } else {
+        q.choices.forEach(function (c, ci) {
+          if (!c || !isNonEmptyString(c.id)) errs.push(qw + "選択肢" + (ci + 1) + "の id がないか空です。");
+          else if (ids[c.id]) errs.push(qw + "選択肢の id \"" + c.id + "\" が重複しています。");
+          else ids[c.id] = true;
+          if (!c || !isNonEmptyString(c.text)) errs.push(qw + "選択肢" + (ci + 1) + "の text がないか空です。");
+        });
+        if (!isNonEmptyString(q.correctChoiceId)) errs.push(qw + "correctChoiceId（正解）がありません。");
+        else if (!ids[q.correctChoiceId]) errs.push(qw + "correctChoiceId \"" + q.correctChoiceId + "\" が選択肢の id に見つかりません。");
+      }
+      questions.push(q);
+    });
+    if (errs.length) return { errors: errs };
+
+    // 必要な項目だけ取り出してきれいなデータにする
+    return {
+      errors: [],
+      set: {
+        schemaVersion: String(sv), setId: raw.setId.trim(), title: raw.title.trim(), subject: raw.subject.trim(),
+        unit: typeof raw.unit === "string" ? raw.unit.trim() : "", grade: typeof raw.grade === "number" ? raw.grade : null,
+        questions: questions.map(function (q) {
+          return {
+            id: q.id, type: q.type, difficulty: q.difficulty || null, prompt: q.prompt,
+            choices: q.choices.map(function (c) { return { id: c.id, text: c.text }; }),
+            correctChoiceId: q.correctChoiceId, explanation: q.explanation,
+            hints: Array.isArray(q.hints) ? q.hints.slice() : []
+          };
+        })
+      }
+    };
+  }
+
+  // JSON テキスト → { sets:[...], errors:[...] }。配列で複数セットをまとめても可。
+  function parseImport(text) {
+    var t = cleanJsonText(text);
+    if (!t) return { sets: [], errors: ["JSON が空です。"] };
+    var data;
+    try { data = JSON.parse(t); }
+    catch (e) { return { sets: [], errors: ["JSON の書き方に誤りがあります（" + e.message + "）。カンマやかっこの閉じ忘れがないか確認してください。"] }; }
+    var list = Array.isArray(data) ? data : [data];
+    if (list.length === 0) return { sets: [], errors: ["問題セットが入っていません。"] };
+    var sets = [], errors = [], seen = {};
+    list.forEach(function (raw, i) {
+      var r = validateSet(raw, list.length > 1 ? (i + 1) + "番目のセット" : "");
+      if (r.errors.length) { errors = errors.concat(r.errors); return; }
+      if (seen[r.set.setId]) { errors.push("setId \"" + r.set.setId + "\" がファイル内で重複しています。"); return; }
+      seen[r.set.setId] = true;
+      sets.push(r.set);
+    });
+    if (errors.length) return { sets: [], errors: errors }; // 1つでもエラーがあれば何も取り込まない
+    return { sets: sets, errors: [] };
+  }
+
+  /* ---------- storage ---------- */
+  var storageOk = true;
+  var library = {}; // setId -> set
+  var order = [];   // setId の並び（新しく取り込んだものを先頭に）
+
+  function loadLibrary() {
+    var rawText = null;
+    try { rawText = window.localStorage.getItem(STORE_KEY); } catch (e) { storageOk = false; }
+    if (rawText) {
+      try {
+        var saved = JSON.parse(rawText);
+        (saved.order || []).forEach(function (id) {
+          var r = validateSet(saved.sets && saved.sets[id]);
+          if (!r.errors.length) { library[id] = r.set; order.push(id); }
+        });
+        return;
+      } catch (e) { /* 壊れていたらサンプルから始める */ }
+    }
+    addSample();
+  }
+  function saveLibrary() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ order: order, sets: library }));
+      storageOk = true;
+    } catch (e) { storageOk = false; }
+  }
+  function putSet(set) {
+    var existed = !!library[set.setId];
+    library[set.setId] = set;
+    order = order.filter(function (id) { return id !== set.setId; });
+    order.unshift(set.setId);
+    return existed;
+  }
+  function addSample() {
+    var el = document.getElementById("sample-data");
+    var r = parseImport(el ? el.textContent : "");
+    r.sets.forEach(putSet);
+    saveLibrary();
+  }
+
+  /* ---------- state ---------- */
+  var state = { screen: "home", subject: "すべて", quiz: null, manageMsg: null, pendingDelete: null };
+
+  function startRound(setId, onlyIds) {
+    var set = library[setId];
+    if (!set) return showHome();
+    var qs = set.questions.filter(function (q) { return !onlyIds || onlyIds.indexOf(q.id) !== -1; });
+    if (!qs.length) return showHome();
+    state.quiz = {
+      setId: setId, isRetry: !!onlyIds,
+      items: qs.map(function (q) { return { q: q, choices: shuffle(q.choices), chosen: null, correct: null, hintsShown: 0 }; }),
+      index: 0, streak: 0, bestStreak: 0, confirmQuit: false
+    };
+    state.screen = "quiz";
+    draw();
+  }
+
+  /* ---------- screens ---------- */
+  function topbar(right) {
+    return h("div", { class: "topbar" },
+      h("div", { class: "brand" }, h("h1", { text: "まいにち四択" })),
+      right || null);
+  }
+
+  function showHome() { state.screen = "home"; state.quiz = null; draw(); }
+
+  function viewHome() {
+    var subjects = ["すべて"];
+    order.forEach(function (id) { var s = library[id].subject; if (subjects.indexOf(s) === -1) subjects.push(s); });
+    if (subjects.indexOf(state.subject) === -1) state.subject = "すべて";
+
+    var nodes = [topbar(h("button", { class: "link-btn", type: "button", text: "おうちの人へ", onclick: function () { state.screen = "manage"; state.manageMsg = null; draw(); } }))];
+
+    if (!order.length) {
+      nodes.push(h("div", { class: "panel" },
+        h("h2", { text: "問題セットがまだありません" }),
+        h("p", { class: "muted", text: "おうちの人に「おうちの人へ」から問題を入れてもらおう。" })));
+      return nodes;
+    }
+
+    nodes.push(h("p", { class: "muted", text: "やりたい問題セットをえらぼう。時間制限はないよ。" }));
+    if (subjects.length > 2) {
+      nodes.push(h("div", { class: "chips", role: "group", "aria-label": "教科でしぼりこむ" },
+        subjects.map(function (s) {
+          return h("button", { class: "chip-btn", type: "button", "aria-pressed": String(state.subject === s), text: s,
+            onclick: function () { state.subject = s; draw(); } });
+        })));
+    }
+    order.forEach(function (id) {
+      var s = library[id];
+      if (state.subject !== "すべて" && s.subject !== state.subject) return;
+      nodes.push(h("section", { class: "panel set-card" },
+        h("div", { class: "meta" },
+          h("span", { class: "chip", text: s.subject }),
+          s.grade ? h("span", { class: "fine", text: "小" + s.grade }) : null,
+          h("span", { class: "fine", text: s.questions.length + "問" })),
+        h("h2", { text: s.title }),
+        s.unit ? h("p", { class: "fine", text: s.unit }) : null,
+        h("button", { class: "btn", type: "button", text: "はじめる", onclick: function () { startRound(id, null); } })));
+    });
+    return nodes;
+  }
+
+  function viewQuiz() {
+    var qz = state.quiz, set = library[qz.setId];
+    var item = qz.items[qz.index], q = item.q, total = qz.items.length;
+    var answered = item.chosen !== null;
+    var doneCount = qz.index + (answered ? 1 : 0);
+
+    var quitArea = qz.confirmQuit
+      ? h("div", { class: "row" },
+          h("button", { class: "btn small danger", type: "button", text: "やめる", onclick: showHome }),
+          h("button", { class: "btn small quiet", type: "button", text: "つづける", onclick: function () { qz.confirmQuit = false; draw(); } }))
+      : h("button", { class: "link-btn", type: "button", text: "とちゅうでやめる", onclick: function () { qz.confirmQuit = true; draw(); } });
+
+    var nodes = [
+      h("div", { class: "topbar" }, h("span", { class: "fine", text: set.title + (qz.isRetry ? "（まちがえた問題）" : "") }), quitArea),
+      h("div", { class: "progress" },
+        h("div", { class: "line" },
+          h("span", { class: "count", text: (qz.index + 1) + " / " + total + " 問" }),
+          q.difficulty ? h("span", { text: DIFFICULTIES[q.difficulty] }) : null),
+        h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(doneCount) },
+          h("i", { style: "width:" + Math.round(doneCount / total * 100) + "%" }))),
+      h("p", { class: "streak", text: qz.streak >= 2 ? qz.streak + "問れんぞく せいかい！" : "" }),
+      h("p", { class: "question", text: q.prompt })
+    ];
+
+    var marks = ["ア", "イ", "ウ", "エ"];
+    nodes.push(h("div", { class: "choices" }, item.choices.map(function (c, i) {
+      var cls = "choice";
+      if (answered) {
+        if (c.id === q.correctChoiceId) cls += " is-correct";
+        else if (c.id === item.chosen) cls += " is-wrong";
+        else cls += " is-dim";
+      }
+      return h("button", { class: cls, type: "button", disabled: answered, "data-choice": c.id,
+          onclick: function () { answer(c.id); } },
+        h("span", { class: "mark", "aria-hidden": "true", text: marks[i] || String(i + 1) }),
+        h("span", { class: "txt", text: c.text }));
+    })));
+
+    if (!answered && q.hints.length) {
+      var hintNodes = q.hints.slice(0, item.hintsShown).map(function (t, i) {
+        return h("p", { class: "hint-box", text: "ヒント" + (i + 1) + "：" + t });
+      });
+      nodes.push(h("div", { class: "stack" }, hintNodes,
+        item.hintsShown < q.hints.length
+          ? h("button", { class: "btn quiet", type: "button", text: item.hintsShown === 0 ? "ヒントを見る" : "つぎのヒントを見る",
+              onclick: function () { if (item.chosen === null) { item.hintsShown++; draw(); } } })
+          : null));
+    }
+
+    if (answered) {
+      var good = item.correct;
+      var correctText = "";
+      q.choices.forEach(function (c) { if (c.id === q.correctChoiceId) correctText = c.text; });
+      nodes.push(h("div", { class: "feedback " + (good ? "good" : "miss") },
+        h("p", { class: "verdict", text: good ? "せいかい！" : "おしい！" }),
+        good ? null : h("p", null, "正解は ", h("b", { text: correctText }), " だよ。"),
+        h("p", { text: q.explanation })));
+      var last = qz.index === total - 1;
+      nodes.push(h("div", { class: "next-area" },
+        h("button", { class: "btn", type: "button", id: "next-btn", text: last ? "結果を見る" : "つぎの問題へ",
+          onclick: function () { next(qz.index); } })));
+    }
+    return nodes;
+  }
+
+  function answer(choiceId) {
+    var qz = state.quiz; if (!qz) return;
+    var item = qz.items[qz.index];
+    if (item.chosen !== null) return; // 二重タップで二回数えない
+    item.chosen = choiceId;
+    item.correct = choiceId === item.q.correctChoiceId;
+    if (item.correct) { qz.streak++; if (qz.streak > qz.bestStreak) qz.bestStreak = qz.streak; }
+    else qz.streak = 0;
+    var keepY = window.scrollY;
+    draw();
+    window.scrollTo(0, keepY);
+    // 解説と「つぎへ」ボタンが画面に入るようにスクロール（問題文が見える範囲で）
+    var nb = document.getElementById("next-btn");
+    if (nb && nb.scrollIntoView) { try { nb.scrollIntoView({ block: "end" }); } catch (e) { nb.scrollIntoView(false); } }
+  }
+
+  function next(fromIndex) {
+    var qz = state.quiz; if (!qz) return;
+    if (qz.index !== fromIndex) return;           // 連打で2問進まない
+    if (qz.items[qz.index].chosen === null) return;
+    if (qz.index < qz.items.length - 1) { qz.index++; qz.confirmQuit = false; draw(); }
+    else { state.screen = "result"; draw(); }
+  }
+
+  function viewResult() {
+    var qz = state.quiz, set = library[qz.setId];
+    var total = qz.items.length;
+    var correct = qz.items.filter(function (it) { return it.correct; }).length;
+    var rate = Math.round(correct / total * 100);
+    var missed = qz.items.filter(function (it) { return !it.correct; });
+    var msg;
+    if (correct === total) msg = "ぜんぶ せいかい！ よくがんばったね。";
+    else if (rate >= 70) msg = "いい調子！ まちがえた問題をもう一度やると、もっと覚えられるよ。";
+    else if (correct > 0) msg = "さいごまでやりきったね。まちがえた問題の解説を読んで、もう一度ためしてみよう。";
+    else msg = "さいごまでやりきったね。解説を読んでから、もう一度ちょうせんしてみよう。";
+    var starCount = correct === total ? 3 : rate >= 70 ? 2 : 1;
+
+    var nodes = [
+      h("span", { class: "fine", text: set.title + (qz.isRetry ? "（まちがえた問題）" : "") }),
+      h("section", { class: "panel" },
+        h("h2", { text: "けっか" }),
+        h("p", { class: "stars", "aria-label": "星" + starCount + "つ", text: "★★★".slice(0, starCount) + "☆☆☆".slice(0, 3 - starCount) }),
+        h("div", { class: "score" }, h("b", { text: correct + " / " + total }), h("span", { text: "問せいかい（" + rate + "%）" })),
+        qz.bestStreak >= 2 ? h("p", { class: "fine", text: "さいこう " + qz.bestStreak + "問れんぞく せいかい" }) : null,
+        h("p", { text: msg }))
+    ];
+    var actions = [];
+    if (missed.length) {
+      var ids = missed.map(function (it) { return it.q.id; });
+      actions.push(h("button", { class: "btn", type: "button", id: "retry-btn", text: "まちがえた " + missed.length + "問だけ もう一度",
+        onclick: function () { startRound(qz.setId, ids); } }));
+    }
+    actions.push(h("button", { class: "btn ghost", type: "button", text: "ぜんぶの問題で もう一度", onclick: function () { startRound(qz.setId, null); } }));
+    actions.push(h("button", { class: "btn quiet", type: "button", text: "問題セットをえらぶ", onclick: showHome }));
+    nodes.push(h("div", { class: "stack" }, actions));
+
+    if (missed.length) {
+      nodes.push(h("section", { class: "panel" },
+        h("h3", { text: "まちがえた問題のふりかえり" }),
+        missed.map(function (it) {
+          var ct = "", yt = "";
+          it.q.choices.forEach(function (c) { if (c.id === it.q.correctChoiceId) ct = c.text; if (c.id === it.chosen) yt = c.text; });
+          return h("div", { class: "miss-item" },
+            h("p", { text: it.q.prompt }),
+            h("p", { class: "fine" }, "えらんだ答え：", yt),
+            h("p", null, "正解：", h("span", { class: "ans", text: ct })),
+            h("p", { class: "fine", text: it.q.explanation }));
+        })));
+    }
+    return nodes;
+  }
+
+  function viewManage() {
+    var msgBox = null, m = state.manageMsg;
+    if (m) {
+      msgBox = h("div", { class: "msg " + (m.ok ? "ok" : "err"), role: m.ok ? "status" : "alert" },
+        h("b", { text: m.title }),
+        m.lines && m.lines.length ? h("ul", null, m.lines.map(function (l) { return h("li", { text: l }); })) : null);
+    }
+    var ta = h("textarea", { id: "json-input", placeholder: "ここに問題セットのJSONを貼り付け", spellcheck: "false", autocapitalize: "off", autocomplete: "off" });
+    var fileInput = h("input", { type: "file", id: "json-file", accept: ".json,application/json,text/plain",
+      onchange: function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () { doImport(String(reader.result || ""), f.name); };
+        reader.onerror = function () { state.manageMsg = { ok: false, title: "ファイルを読めませんでした。", lines: ["もう一度選ぶか、中身をコピーして貼り付けてください。"] }; draw(); };
+        reader.readAsText(f, "utf-8");
+      } });
+
+    var list = order.map(function (id) {
+      var s = library[id];
+      var confirming = state.pendingDelete === id;
+      return h("div", { class: "manage-item" },
+        h("div", { class: "info" },
+          h("b", { text: s.title }),
+          h("p", { class: "fine", text: s.subject + (s.unit ? "・" + s.unit : "") + "・" + s.questions.length + "問・" + s.setId })),
+        confirming
+          ? h("div", { class: "row" },
+              h("button", { class: "btn small danger", type: "button", text: "削除する", onclick: function () {
+                delete library[id]; order = order.filter(function (x) { return x !== id; }); state.pendingDelete = null; saveLibrary();
+                state.manageMsg = { ok: true, title: "「" + s.title + "」を削除しました。" }; draw(); } }),
+              h("button", { class: "btn small quiet", type: "button", text: "やめる", onclick: function () { state.pendingDelete = null; draw(); } }))
+          : h("button", { class: "btn small quiet", type: "button", text: "削除", onclick: function () { state.pendingDelete = id; draw(); } }));
+    });
+
+    return [
+      topbar(h("button", { class: "link-btn", type: "button", text: "← もどる", onclick: function () { state.pendingDelete = null; showHome(); } })),
+      h("h2", { text: "おうちの人へ：問題の管理" }),
+      storageOk ? null : h("p", { class: "notice", text: "このブラウザでは保存ができません（プライベートブラウズなど）。取り込んだ問題は、ページを閉じたり再読み込みすると消えます。" }),
+      msgBox,
+      h("section", { class: "panel" },
+        h("h3", { text: "問題セットを取り込む" }),
+        h("p", { class: "fine", text: "共通形式（schemaVersion 1.0）のJSONファイルを選ぶか、中身を貼り付けてください。同じ setId のセットは新しい内容で上書きします。" }),
+        h("label", { class: "btn ghost file-label", for: "json-file" }, "JSONファイルを選ぶ", fileInput),
+        ta,
+        h("button", { class: "btn", type: "button", text: "貼り付けた内容を取り込む", onclick: function () { doImport(ta.value, null); } })),
+      h("section", { class: "panel" },
+        h("h3", { text: "入っている問題セット（" + order.length + "）" }),
+        list.length ? list : h("p", { class: "fine", text: "まだありません。" }),
+        library["sample-g5-social-agriculture"] ? null :
+          h("button", { class: "btn small quiet", type: "button", text: "おためしセットを入れ直す", onclick: function () {
+            addSample(); state.manageMsg = { ok: true, title: "おためしセットを入れました。" }; draw(); } })),
+      h("p", { class: "fine", text: "問題と取り込んだデータは、この端末のこのブラウザの中だけに保存されます。ほかの端末とは共有されません。" })
+    ];
+  }
+
+  function doImport(text, fileName) {
+    var r = parseImport(text);
+    if (r.errors.length) {
+      state.manageMsg = { ok: false, title: (fileName ? "「" + fileName + "」を" : "") + "取り込めませんでした。次の点を直してください。", lines: r.errors.slice(0, 15).concat(r.errors.length > 15 ? ["ほか " + (r.errors.length - 15) + " 件"] : []) };
+    } else {
+      var lines = r.sets.map(function (s) {
+        var replaced = putSet(s);
+        return "「" + s.title + "」" + s.questions.length + "問" + (replaced ? "（上書き）" : "（新規）");
+      });
+      saveLibrary();
+      state.manageMsg = { ok: true, title: r.sets.length + "セット取り込みました。", lines: lines.concat(storageOk ? [] : ["※ 保存できない環境のため、再読み込みすると消えます。"]) };
+    }
+    draw();
+  }
+
+  function draw() {
+    var v;
+    if (state.screen === "quiz" && state.quiz) v = viewQuiz();
+    else if (state.screen === "result" && state.quiz) v = viewResult();
+    else if (state.screen === "manage") v = viewManage();
+    else { state.screen = "home"; v = viewHome(); }
+    render(v);
+  }
+
+  // テスト用に検証ロジックだけ公開
+  window.__mainichi = { parseImport: parseImport, validateSet: validateSet };
+
+  try {
+    loadLibrary();
+    draw();
+  } catch (e) {
+    app.textContent = "";
+    app.appendChild(h("div", { class: "fatal" },
+      h("h2", { text: "アプリを起動できませんでした" }),
+      h("p", { class: "muted", text: "ページを再読み込みしてください。直らないときは、おうちの人にこの文を見せてください：" + (e && e.message ? e.message : String(e)) })));
+  }
+})();
+</script>
+
+</body>
+</html>
