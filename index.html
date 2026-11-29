@@ -160,6 +160,8 @@ textarea {
 .msg.ok { background: var(--good-soft); color: var(--ink); }
 .msg.err { background: var(--miss-soft); color: var(--ink); }
 .msg ul { margin: 6px 0 0; padding-left: 1.2em; }
+.msg.warn { background: var(--surface); color: var(--ink); border: 2px solid var(--miss); }
+.msg.warn .row { margin-top: 10px; }
 .manage-item { display: flex; align-items: center; gap: 10px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; }
 .manage-item:first-child { border-top: 0; padding-top: 0; }
 .manage-item .info { min-width: 0; overflow-wrap: anywhere; }
@@ -180,7 +182,8 @@ textarea {
 <script>
 (function () {
   "use strict";
-  var STORE_KEY = "mainichi-yontaku.sets.v1";
+  var STORE_KEY = "juken-drill.sets.v1";
+  var OLD_STORE_KEY = "mainichi-yontaku.sets.v1"; // 旧名時代の保存データ（見つかれば引き継ぐ）
   var SUPPORTED_MAJOR = "1";
   var app = document.getElementById("app");
 
@@ -326,7 +329,14 @@ textarea {
 
   function loadLibrary() {
     var rawText = null;
-    try { rawText = window.localStorage.getItem(STORE_KEY); } catch (e) { storageOk = false; }
+    var migrated = false;
+    try {
+      rawText = window.localStorage.getItem(STORE_KEY);
+      if (!rawText) {
+        rawText = window.localStorage.getItem(OLD_STORE_KEY);
+        migrated = !!rawText;
+      }
+    } catch (e) { storageOk = false; }
     if (rawText) {
       try {
         var saved = JSON.parse(rawText);
@@ -334,6 +344,7 @@ textarea {
           var r = validateSet(saved.sets && saved.sets[id]);
           if (!r.errors.length) { library[id] = r.set; order.push(id); }
         });
+        if (migrated) saveLibrary(); // 新しい保存名に書き写す（旧データは消さずに残す）
         return;
       } catch (e) { /* 壊れていたらサンプルから始める */ }
     }
@@ -360,7 +371,7 @@ textarea {
   }
 
   /* ---------- state ---------- */
-  var state = { screen: "home", subject: "すべて", quiz: null, manageMsg: null, pendingDelete: null };
+  var state = { screen: "home", subject: "すべて", quiz: null, manageMsg: null, pendingDelete: null, pendingImport: null };
 
   function startRound(setId, onlyIds) {
     var set = library[setId];
@@ -566,6 +577,24 @@ textarea {
         h("b", { text: m.title }),
         m.lines && m.lines.length ? h("ul", null, m.lines.map(function (l) { return h("li", { text: l }); })) : null);
     }
+    var pi = state.pendingImport;
+    if (pi) {
+      // すでにある問題セットと同じ setId が含まれる → 上書きしてよいか確認する
+      msgBox = h("div", { class: "msg warn", role: "alertdialog" },
+        h("b", { text: (pi.fileName ? "「" + pi.fileName + "」には、" : "") + "すでに入っている問題セットと同じものがあります。上書きしますか？" }),
+        h("ul", null, pi.sets.map(function (s) {
+          var old = library[s.setId];
+          return h("li", { text: old
+            ? "「" + old.title + "」" + old.questions.length + "問 → 「" + s.title + "」" + s.questions.length + "問（上書き）"
+            : "「" + s.title + "」" + s.questions.length + "問（新規）" });
+        })),
+        h("p", { class: "fine", text: "上書きすると、前の内容にはもどせません。" }),
+        h("div", { class: "row" },
+          h("button", { class: "btn small danger", type: "button", text: "上書きして取り込む", onclick: function () {
+            state.pendingImport = null; commitImport(pi.sets); } }),
+          h("button", { class: "btn small quiet", type: "button", text: "やめる", onclick: function () {
+            state.pendingImport = null; state.manageMsg = { ok: true, title: "取り込みをやめました。何も変わっていません。" }; draw(); } })));
+    }
     var ta = h("textarea", { id: "json-input", placeholder: "ここに問題セットのJSONを貼り付け", spellcheck: "false", autocapitalize: "off", autocomplete: "off" });
     var fileInput = h("input", { type: "file", id: "json-file", accept: ".json,application/json,text/plain",
       onchange: function (e) {
@@ -594,13 +623,13 @@ textarea {
     });
 
     return [
-      topbar(h("button", { class: "link-btn", type: "button", text: "← もどる", onclick: function () { state.pendingDelete = null; showHome(); } })),
+      topbar(h("button", { class: "link-btn", type: "button", text: "← もどる", onclick: function () { state.pendingDelete = null; state.pendingImport = null; showHome(); } })),
       h("h2", { text: "おうちの人へ：問題の管理" }),
       storageOk ? null : h("p", { class: "notice", text: "このブラウザでは保存ができません（プライベートブラウズなど）。取り込んだ問題は、ページを閉じたり再読み込みすると消えます。" }),
       msgBox,
       h("section", { class: "panel" },
         h("h3", { text: "問題セットを取り込む" }),
-        h("p", { class: "fine", text: "共通形式（schemaVersion 1.0）のJSONファイルを選ぶか、中身を貼り付けてください。同じ setId のセットは新しい内容で上書きします。" }),
+        h("p", { class: "fine", text: "共通形式（schemaVersion 1.0）のJSONファイルを選ぶか、中身を貼り付けてください。すでに入っているセットと同じ setId のときは、上書きしてよいか確認します。" }),
         h("label", { class: "btn ghost file-label", for: "json-file" }, "JSONファイルを選ぶ", fileInput),
         ta,
         h("button", { class: "btn", type: "button", text: "貼り付けた内容を取り込む", onclick: function () { doImport(ta.value, null); } })),
@@ -616,16 +645,26 @@ textarea {
 
   function doImport(text, fileName) {
     var r = parseImport(text);
+    state.pendingImport = null;
     if (r.errors.length) {
       state.manageMsg = { ok: false, title: (fileName ? "「" + fileName + "」を" : "") + "取り込めませんでした。次の点を直してください。", lines: r.errors.slice(0, 15).concat(r.errors.length > 15 ? ["ほか " + (r.errors.length - 15) + " 件"] : []) };
+    } else if (r.sets.some(function (s) { return !!library[s.setId]; })) {
+      state.manageMsg = null;
+      state.pendingImport = { sets: r.sets, fileName: fileName };
     } else {
-      var lines = r.sets.map(function (s) {
-        var replaced = putSet(s);
-        return "「" + s.title + "」" + s.questions.length + "問" + (replaced ? "（上書き）" : "（新規）");
-      });
-      saveLibrary();
-      state.manageMsg = { ok: true, title: r.sets.length + "セット取り込みました。", lines: lines.concat(storageOk ? [] : ["※ 保存できない環境のため、再読み込みすると消えます。"]) };
+      commitImport(r.sets);
+      return;
     }
+    draw();
+  }
+
+  function commitImport(sets) {
+    var lines = sets.map(function (s) {
+      var replaced = putSet(s);
+      return "「" + s.title + "」" + s.questions.length + "問" + (replaced ? "（上書き）" : "（新規）");
+    });
+    saveLibrary();
+    state.manageMsg = { ok: true, title: sets.length + "セット取り込みました。", lines: lines.concat(storageOk ? [] : ["※ 保存できない環境のため、再読み込みすると消えます。"]) };
     draw();
   }
 

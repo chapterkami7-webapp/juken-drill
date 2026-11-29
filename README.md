@@ -10,7 +10,7 @@ B方式の共通アプリ本体です。`index.html` 1ファイルだけで動�
 ## できること（Ver.1）
 - JSON 取り込みと検証（不正な JSON、必須項目の不足、重複 ID、存在しない正解 ID、未対応の schemaVersion / type、選択肢が4つでない、を日本語で表示）。1つでもエラーがあれば何も取り込まない。
 - 1ファイルに問題セットを配列で複数入れても可。
-- 同じ setId を再度取り込むと上書き（推測で決めた仕様。要確認）。
+- すでに入っているセットと同じ setId を取り込むと、上書きしてよいか確認する（変更前と変更後のタイトル・問題数を表示）。「やめる」を選ぶと何も変わらない。1ファイルに複数セットがある場合は、まとめて取り込むか、まとめてやめるかのどちらか。
 - 1画面1問の四択。選択肢は毎回シャッフルし、ID で採点。二重タップで二重加算しない。
 - 進捗（3 / 10 問とバー）、任意の段階ヒント、正誤と解説、連続正解の表示。
 - 結果画面：正答数・正答率・星・まちがえた問題のふりかえり。まちがえた問題だけ再挑戦（何度でも）。
@@ -24,6 +24,10 @@ B方式の共通アプリ本体です。`index.html` 1ファイルだけで動�
 - 実機（iPhone Safari）での確認。自動テストは Chromium の iPhone 13 相当画面で実施。
 
 ## 問題データの形式
-`02_共通アプリ開発方式.md` 第6章の JSON 草案と同じです。必須：`schemaVersion`（"1.x"）, `setId`, `title`, `subject`, `questions[]`（`id`, `type: "single_choice"`, `prompt`, `choices` ちょうど4つ `{id,text}`, `correctChoiceId`, `explanation`）。任意：`grade`, `unit`, `difficulty`（basic / standard / advanced）, `hints[]`。
+必須：`schemaVersion`（"1.x"）, `setId`, `title`, `subject`, `questions[]`（`id`, `type: "single_choice"`, `prompt`, `choices` ちょうど4つ `{id,text}`, `correctChoiceId`, `explanation`）。任意：`grade`, `unit`, `difficulty`（basic / standard / advanced）, `hints[]`。
 
-サンプル：`question-sets/sample-g5-social-agriculture.json`（アプリにも最初から入っています）。
+例：`question-sets/g5-social-geography-001.json`（小5社会 日本の国土と産業、18問）。
+おためし用の「日本の農業」（6問）は `index.html` の中に入っていて、最初から表示されます（別ファイルはありません）。
+
+## 保存について
+取り込んだ問題セットは localStorage の `juken-drill.sets.v1` に保存します。旧名時代の `mainichi-yontaku.sets.v1` にデータがあれば、初回起動時に自動で引き継ぎます。
