@@ -167,6 +167,23 @@ textarea {
 .manage-item .info { min-width: 0; overflow-wrap: anywhere; }
 .notice { background: var(--miss-soft); border-radius: 10px; padding: 10px 12px; font-size: .88rem; }
 .fatal { padding: 24px 16px; }
+/* pet (のびまる) */
+.pet { flex-direction: row; align-items: center; gap: 14px; }
+.pet-art { flex: 0 0 112px; width: 112px; height: 112px; border: 0; padding: 0; background: var(--accent-soft); border-radius: 50%; display: grid; place-items: center; }
+.pet-art svg { width: 104px; height: 104px; display: block; }
+.pet-art.bounce svg { animation: petHop .5s ease; }
+.pet.happy .pet-art svg { animation: petSway 3.2s ease-in-out infinite; }
+@keyframes petSway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes petHop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+.pet-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pet-name { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.pet-name b { font-family: var(--font-display); font-size: 1.15rem; }
+.pet-say { font-size: .95rem; overflow-wrap: anywhere; }
+.pet .bar { height: 8px; }
+.pet .bar > i { background: var(--good); }
+.pet-levelup { font-family: var(--font-display); font-weight: 700; color: var(--good); }
+@media (max-width: 360px) { .pet-art { flex-basis: 92px; width: 92px; height: 92px; } .pet-art svg { width: 86px; height: 86px; } }
+@media (prefers-reduced-motion: reduce) { .pet.happy .pet-art svg, .pet-art.bounce svg { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
 </style>
 </head>
@@ -370,6 +387,157 @@ textarea {
     saveLibrary();
   }
 
+
+  /* ---------- そだてるキャラクター「のびまる」 ----------
+     けいけんち：1問こたえると +1、せいかいならさらに +1（まちがえても育つ）。
+     きげん：さいごに学習してからの時間だけで決まる。育った段階は下がらない。 */
+  var PET_KEY = "juken-drill.pet.v1";
+  var PET_NAME = "のびまる";
+  var PET_STAGES = [
+    { name: "たね", xp: 0 },
+    { name: "めばえ", xp: 6 },
+    { name: "ふたば", xp: 30 },
+    { name: "つぼみ", xp: 80 },
+    { name: "はなさき", xp: 180 }
+  ];
+  var HOUR = 3600 * 1000;
+  var pet = { xp: 0, answered: 0, correct: 0, lastStudyAt: null };
+
+  function loadPet() {
+    try {
+      var raw = window.localStorage.getItem(PET_KEY);
+      if (!raw) return;
+      var p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        pet.xp = Math.max(0, Number(p.xp) || 0);
+        pet.answered = Math.max(0, Number(p.answered) || 0);
+        pet.correct = Math.max(0, Number(p.correct) || 0);
+        pet.lastStudyAt = typeof p.lastStudyAt === "number" ? p.lastStudyAt : null;
+      }
+    } catch (e) { /* 読めなければ最初から */ }
+  }
+  function savePet() {
+    try { window.localStorage.setItem(PET_KEY, JSON.stringify(pet)); } catch (e) { /* 保存できない環境 */ }
+  }
+  function petStage(xp) {
+    var st = 0;
+    for (var i = 0; i < PET_STAGES.length; i++) if (xp >= PET_STAGES[i].xp) st = i;
+    return st;
+  }
+  // happy: 24時間以内 / lonely: 1〜2日 / cry: 2日以上。最初はまだ会ったばかりなので happy。
+  function petMood(now) {
+    if (pet.lastStudyAt === null) return "new";
+    var hrs = (now - pet.lastStudyAt) / HOUR;
+    if (hrs < 24) return "happy";
+    if (hrs < 48) return "lonely";
+    return "cry";
+  }
+  function petRecord(correct) {
+    pet.answered++;
+    pet.xp += 1;
+    if (correct) { pet.correct++; pet.xp += 1; }
+    pet.lastStudyAt = Date.now();
+    savePet();
+  }
+
+  var PET_LINES = {
+    "new": ["はじめまして！ ぼく、" + PET_NAME + "。問題をとくと 大きくなるよ。"],
+    happy: ["いっしょに べんきょうすると たのしいね！", "きょうも ありがとう！", "まちがえても だいじょうぶ。ちゃんと そだってるよ。", "つぎは どの問題に する？"],
+    lonely: ["ちょっと さみしいな…。1問だけでも やらない？", "きのうは あえなかったね。きょうは いっしょに やろう。"],
+    cry: ["さみしくて ないちゃった…。1問とけば すぐ げんきになるよ。", "まってたよ…。また いっしょに やろう。"]
+  };
+  var petTapCount = 0;
+
+  function petSvg(stage, mood) {
+    var cx = 60, r, cy, body;
+    if (stage === 0) {
+      r = 22; cy = 104 - 18;
+      body = '<ellipse cx="60" cy="' + cy + '" rx="26" ry="18" fill="#c08a52" stroke="#8a5a2b" stroke-width="2"/>' +
+        '<path d="M44 ' + (cy - 6) + ' Q60 ' + (cy - 14) + ' 76 ' + (cy - 6) + '" stroke="#e2b884" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    } else {
+      r = [0, 26, 29, 32, 34][stage]; cy = 106 - r;
+      body = '<ellipse cx="60" cy="' + cy + '" rx="' + Math.round(r * 1.12) + '" ry="' + r + '" fill="#7cc96a" stroke="#3f8a35" stroke-width="2.5"/>' +
+        '<ellipse cx="' + (60 - r * 0.45) + '" cy="' + (cy - r * 0.45) + '" rx="' + Math.round(r * 0.28) + '" ry="' + Math.round(r * 0.16) + '" fill="#b6e6a8" transform="rotate(-25 ' + (60 - r * 0.45) + ' ' + (cy - r * 0.45) + ')"/>';
+    }
+    var top = stage === 0 ? cy - 18 : cy - r;
+    var deco = "";
+    if (stage >= 1) {
+      var stemTop = top - (stage === 1 ? 10 : 16);
+      deco += '<path d="M60 ' + (top + 2) + ' L60 ' + stemTop + '" stroke="#3f8a35" stroke-width="3" stroke-linecap="round"/>';
+      if (stage === 1) deco += '<ellipse cx="66" cy="' + (stemTop + 1) + '" rx="7" ry="4" fill="#5db04c" transform="rotate(-30 66 ' + (stemTop + 1) + ')"/>';
+      else {
+        var ly = top - 8;
+        deco += '<ellipse cx="50" cy="' + ly + '" rx="10" ry="5" fill="#5db04c" stroke="#3f8a35" stroke-width="1.5" transform="rotate(25 50 ' + ly + ')"/>' +
+          '<ellipse cx="70" cy="' + ly + '" rx="10" ry="5" fill="#5db04c" stroke="#3f8a35" stroke-width="1.5" transform="rotate(-25 70 ' + ly + ')"/>';
+      }
+      if (stage === 3) deco += '<path d="M60 ' + (stemTop - 13) + ' Q69 ' + (stemTop - 3) + ' 60 ' + (stemTop + 2) + ' Q51 ' + (stemTop - 3) + ' 60 ' + (stemTop - 13) + 'Z" fill="#f29bb6" stroke="#c9577e" stroke-width="1.5"/>';
+      if (stage === 4) {
+        var fy = stemTop - 6, petals = "";
+        for (var k = 0; k < 5; k++) {
+          var a = (k * 72 - 90) * Math.PI / 180;
+          petals += '<circle cx="' + (60 + Math.cos(a) * 8).toFixed(1) + '" cy="' + (fy + Math.sin(a) * 8).toFixed(1) + '" r="6" fill="#f7a8c4" stroke="#c9577e" stroke-width="1.2"/>';
+        }
+        deco += petals + '<circle cx="60" cy="' + fy + '" r="5" fill="#ffd34d" stroke="#d19a00" stroke-width="1.2"/>';
+      }
+    }
+    var fy2 = stage === 0 ? cy + 2 : cy + 2, ex = stage === 0 ? 9 : 11, ink = "#2b2b2b";
+    var face = "";
+    if (mood === "cry") {
+      face += '<path d="M' + (cx - ex - 5) + ' ' + (fy2 - 4) + ' Q' + (cx - ex) + ' ' + (fy2 - 8) + ' ' + (cx - ex + 5) + ' ' + (fy2 - 4) + '" stroke="' + ink + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M' + (cx + ex - 5) + ' ' + (fy2 - 4) + ' Q' + (cx + ex) + ' ' + (fy2 - 8) + ' ' + (cx + ex + 5) + ' ' + (fy2 - 4) + '" stroke="' + ink + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - ex) + ' ' + (fy2 - 2) + ' q-3 8 0 12 q3 -4 0 -12Z" fill="#5fb4f0"/>' +
+        '<path d="M' + (cx + ex) + ' ' + (fy2 - 2) + ' q-3 8 0 12 q3 -4 0 -12Z" fill="#5fb4f0"/>' +
+        '<ellipse cx="' + cx + '" cy="' + (fy2 + 9) + '" rx="5" ry="4" fill="#7a2e2e"/>';
+    } else if (mood === "lonely") {
+      face += '<circle cx="' + (cx - ex) + '" cy="' + fy2 + '" r="3" fill="' + ink + '"/><circle cx="' + (cx + ex) + '" cy="' + fy2 + '" r="3" fill="' + ink + '"/>' +
+        '<path d="M' + (cx - ex - 5) + ' ' + (fy2 - 6) + ' L' + (cx - ex + 3) + ' ' + (fy2 - 10) + 'M' + (cx + ex + 5) + ' ' + (fy2 - 6) + ' L' + (cx + ex - 3) + ' ' + (fy2 - 10) + '" stroke="' + ink + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - 5) + ' ' + (fy2 + 10) + ' Q' + cx + ' ' + (fy2 + 6) + ' ' + (cx + 5) + ' ' + (fy2 + 10) + '" stroke="' + ink + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    } else {
+      face += '<circle cx="' + (cx - ex) + '" cy="' + (fy2 - 2) + '" r="3.4" fill="' + ink + '"/><circle cx="' + (cx + ex) + '" cy="' + (fy2 - 2) + '" r="3.4" fill="' + ink + '"/>' +
+        '<circle cx="' + (cx - ex + 1) + '" cy="' + (fy2 - 3) + '" r="1.1" fill="#fff"/><circle cx="' + (cx + ex + 1) + '" cy="' + (fy2 - 3) + '" r="1.1" fill="#fff"/>' +
+        '<path d="M' + (cx - 6) + ' ' + (fy2 + 5) + ' Q' + cx + ' ' + (fy2 + 12) + ' ' + (cx + 6) + ' ' + (fy2 + 5) + '" stroke="' + ink + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="' + (cx - ex - 8) + '" cy="' + (fy2 + 5) + '" rx="4.5" ry="3" fill="#f59ab0" opacity=".7"/><ellipse cx="' + (cx + ex + 8) + '" cy="' + (fy2 + 5) + '" rx="4.5" ry="3" fill="#f59ab0" opacity=".7"/>';
+    }
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + body + deco + face + '</svg>';
+  }
+
+  // opts: { line: 表示するセリフ, extra: 追加ノード, tappable: true }
+  function petPanel(opts) {
+    opts = opts || {};
+    var now = Date.now(), mood = petMood(now), st = petStage(pet.xp);
+    var moodLabel = { "new": "わくわく", happy: "ごきげん", lonely: "ちょっと さみしい", cry: "ないてる" }[mood];
+    var line = opts.line;
+    if (!line) {
+      var lines = PET_LINES[mood];
+      line = lines[petTapCount % lines.length];
+    }
+    var art = h("button", { class: "pet-art", type: "button", "aria-label": PET_NAME + "（" + PET_STAGES[st].name + "・" + moodLabel + "）にさわる" });
+    art.innerHTML = petSvg(st, mood === "new" ? "happy" : mood); // 固定の絵だけ。利用者のデータは入れない
+    if (opts.tappable !== false) {
+      art.addEventListener("click", function () {
+        petTapCount++;
+        var lines = PET_LINES[mood];
+        var say = document.getElementById("pet-say");
+        if (say) say.textContent = lines[petTapCount % lines.length];
+        art.classList.remove("bounce"); void art.offsetWidth; art.classList.add("bounce");
+      });
+    }
+    var next = PET_STAGES[st + 1];
+    var growth = next
+      ? h("div", { class: "stack", style: "gap:2px" },
+          h("div", { class: "bar", role: "progressbar", "aria-label": "つぎの すがたまで", "aria-valuemin": "0", "aria-valuemax": String(next.xp - PET_STAGES[st].xp), "aria-valuenow": String(pet.xp - PET_STAGES[st].xp) },
+            h("i", { style: "width:" + Math.round((pet.xp - PET_STAGES[st].xp) / (next.xp - PET_STAGES[st].xp) * 100) + "%" })),
+          h("span", { class: "fine", text: "つぎの すがたまで あと " + (next.xp - pet.xp) + "（1問 +1、せいかい +2）" }))
+      : h("span", { class: "fine", text: "いちばん大きく そだったよ！ " + pet.answered + "問 いっしょに といたね。" });
+    return h("section", { class: "panel pet " + (mood === "new" ? "happy" : mood) },
+      art,
+      h("div", { class: "pet-info" },
+        h("div", { class: "pet-name" }, h("b", { text: PET_NAME }), h("span", { class: "chip", text: PET_STAGES[st].name }), h("span", { class: "fine", text: moodLabel })),
+        opts.extra || null,
+        h("p", { class: "pet-say", id: "pet-say", text: line }),
+        growth));
+  }
+
   /* ---------- state ---------- */
   var state = { screen: "home", subject: "すべて", quiz: null, manageMsg: null, pendingDelete: null, pendingImport: null };
 
@@ -381,7 +549,8 @@ textarea {
     state.quiz = {
       setId: setId, isRetry: !!onlyIds,
       items: qs.map(function (q) { return { q: q, choices: shuffle(q.choices), chosen: null, correct: null, hintsShown: 0 }; }),
-      index: 0, streak: 0, bestStreak: 0, confirmQuit: false
+      index: 0, streak: 0, bestStreak: 0, confirmQuit: false,
+      petBefore: { xp: pet.xp, stage: petStage(pet.xp), mood: petMood(Date.now()) }
     };
     state.screen = "quiz";
     draw();
@@ -401,7 +570,7 @@ textarea {
     order.forEach(function (id) { var s = library[id].subject; if (subjects.indexOf(s) === -1) subjects.push(s); });
     if (subjects.indexOf(state.subject) === -1) state.subject = "すべて";
 
-    var nodes = [topbar(h("button", { class: "link-btn", type: "button", text: "おうちの人へ", onclick: function () { state.screen = "manage"; state.manageMsg = null; draw(); } }))];
+    var nodes = [topbar(h("button", { class: "link-btn", type: "button", text: "おうちの人へ", onclick: function () { state.screen = "manage"; state.manageMsg = null; draw(); } })), petPanel()];
 
     if (!order.length) {
       nodes.push(h("div", { class: "panel" },
@@ -506,6 +675,7 @@ textarea {
     item.correct = choiceId === item.q.correctChoiceId;
     if (item.correct) { qz.streak++; if (qz.streak > qz.bestStreak) qz.bestStreak = qz.streak; }
     else qz.streak = 0;
+    petRecord(item.correct);
     var keepY = window.scrollY;
     draw();
     window.scrollTo(0, keepY);
@@ -544,6 +714,14 @@ textarea {
         qz.bestStreak >= 2 ? h("p", { class: "fine", text: "さいこう " + qz.bestStreak + "問れんぞく せいかい" }) : null,
         h("p", { text: msg }))
     ];
+    var pb = qz.petBefore, gained = pet.xp - pb.xp, stNow = petStage(pet.xp);
+    if (gained > 0) {
+      var petLine = stNow > pb.stage ? "やったー！ 「" + PET_STAGES[stNow].name + "」に そだったよ！"
+        : pb.mood === "cry" || pb.mood === "lonely" ? "きてくれて ありがとう！ げんきに なったよ！"
+        : "いっしょに がんばれて うれしい！";
+      nodes.push(petPanel({ line: petLine, tappable: false,
+        extra: h("p", { class: stNow > pb.stage ? "pet-levelup" : "fine", text: "けいけんち +" + gained + (stNow > pb.stage ? "　すがたが かわった！" : "") }) }));
+    }
     var actions = [];
     if (missed.length) {
       var ids = missed.map(function (it) { return it.q.id; });
@@ -678,9 +856,10 @@ textarea {
   }
 
   // テスト用に検証ロジックだけ公開
-  window.__mainichi = { parseImport: parseImport, validateSet: validateSet };
+  window.__mainichi = { parseImport: parseImport, validateSet: validateSet, petSvg: petSvg, petStage: petStage };
 
   try {
+    loadPet();
     loadLibrary();
     draw();
   } catch (e) {
