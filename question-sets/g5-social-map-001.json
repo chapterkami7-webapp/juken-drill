@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "g5-social-map-001",
+  "title": "地図と都道府県",
+  "grade": 5,
+  "subject": "社会",
+  "unit": "地図の見方・都道府県",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "地図記号「卍」は何を表していますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "神社"
+        },
+        {
+          "id": "b",
+          "text": "城あと"
+        },
+        {
+          "id": "c",
+          "text": "寺院"
+        },
+        {
+          "id": "d",
+          "text": "郵便局"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "「卍（まんじ）」は仏教で使われるしるしで、寺院を表します。神社は鳥居の形の記号です。",
+      "hints": [
+        "お寺のしるしだよ。神社は鳥居の形。"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "地図記号「文」は何を表していますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "小・中学校"
+        },
+        {
+          "id": "b",
+          "text": "図書館"
+        },
+        {
+          "id": "c",
+          "text": "病院"
+        },
+        {
+          "id": "d",
+          "text": "市役所"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "「文」は小学校・中学校を表します。「文」を〇で囲むと高等学校になります。",
+      "hints": [
+        "勉強する場所だよ。"
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "2万5千分の1の地図で4cmの長さは、実際には何kmですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "100m"
+        },
+        {
+          "id": "b",
+          "text": "4km"
+        },
+        {
+          "id": "c",
+          "text": "10km"
+        },
+        {
+          "id": "d",
+          "text": "1km"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "4cm×25000＝100000cm＝1000m＝1kmです。cm→m→kmと単位をなおすとき、0の数に気をつけよう。",
+      "hints": [
+        "まず4×25000を計算して、100cm＝1m、1000m＝1kmを使おう。"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "地形図で等高線の間かくがせまいところは、どのような土地ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "かたむきが急な土地"
+        },
+        {
+          "id": "b",
+          "text": "かたむきがゆるやかな土地"
+        },
+        {
+          "id": "c",
+          "text": "標高がとても低い平らな土地"
+        },
+        {
+          "id": "d",
+          "text": "川が流れている土地"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "等高線は同じ高さの地点を結んだ線です。間かくがせまいほど、少し進むだけで高さが大きく変わるので、かたむきが急になります。",
+      "hints": [
+        "少し横に進むだけで、たくさん高さが変わるのはどんな坂かな？"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "県名と県庁所在地の名前がちがう県はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "岩手県"
+        },
+        {
+          "id": "b",
+          "text": "静岡県"
+        },
+        {
+          "id": "c",
+          "text": "岡山県"
+        },
+        {
+          "id": "d",
+          "text": "福岡県"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "岩手県の県庁所在地は盛岡市です。静岡県は静岡市、岡山県は岡山市、福岡県は福岡市で、県名と同じです。",
+      "hints": [
+        "東北地方の県で、県庁所在地は「盛岡市」だよ。"
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "面積がいちばん小さい都道府県はどこですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大阪府"
+        },
+        {
+          "id": "b",
+          "text": "東京都"
+        },
+        {
+          "id": "c",
+          "text": "香川県"
+        },
+        {
+          "id": "d",
+          "text": "沖縄県"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "いちばん小さいのは四国の香川県です。2番目は大阪府です。いちばん大きいのは北海道、2番目は岩手県です。",
+      "hints": [
+        "四国にある、うどんで有名な県だよ。"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "富士山がまたがっている2つの県の組み合わせはどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "静岡県と神奈川県"
+        },
+        {
+          "id": "b",
+          "text": "山梨県と長野県"
+        },
+        {
+          "id": "c",
+          "text": "長野県と静岡県"
+        },
+        {
+          "id": "d",
+          "text": "静岡県と山梨県"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "日本一高い富士山（3776m）は静岡県と山梨県の境にあります。",
+      "hints": [
+        "富士五湖がある県と、お茶で有名な県だよ。"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "日本でいちばん大きい湖、琵琶湖がある都道府県はどこですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "滋賀県"
+        },
+        {
+          "id": "b",
+          "text": "京都府"
+        },
+        {
+          "id": "c",
+          "text": "長野県"
+        },
+        {
+          "id": "d",
+          "text": "茨城県"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "琵琶湖は滋賀県の面積の約6分の1をしめる大きな湖で、京都や大阪の人々の水源にもなっています。2番目に大きい湖は茨城県の霞ヶ浦です。",
+      "hints": [
+        "近畿地方の、京都府のとなりの県だよ。"
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "8方位で「北東」の反対の方位はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "北西"
+        },
+        {
+          "id": "b",
+          "text": "南東"
+        },
+        {
+          "id": "c",
+          "text": "南西"
+        },
+        {
+          "id": "d",
+          "text": "西"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "北の反対は南、東の反対は西なので、北東の反対は南西です。",
+      "hints": [
+        "北と東、それぞれの反対を考えて組み合わせよう。"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "次のうち、海に面していない県はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "千葉県"
+        },
+        {
+          "id": "b",
+          "text": "和歌山県"
+        },
+        {
+          "id": "c",
+          "text": "三重県"
+        },
+        {
+          "id": "d",
+          "text": "奈良県"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "海に面していない内陸県は、栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県です。埼玉県も内陸県だね。",
+      "hints": [
+        "近畿地方で、大仏で有名な県だよ。"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "日本の時刻の基準となる東経135度の経線（標準時子午線）が通る市はどこですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "東京都千代田区"
+        },
+        {
+          "id": "b",
+          "text": "京都府京都市"
+        },
+        {
+          "id": "c",
+          "text": "兵庫県明石市"
+        },
+        {
+          "id": "d",
+          "text": "北海道札幌市"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "日本の標準時は、兵庫県明石市を通る東経135度の経線を基準にしています。明石市には天文科学館があります。",
+      "hints": [
+        "近畿地方の、瀬戸内海に面した市だよ。"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "夏に東北地方の太平洋側でふく、冷たくしめった北東の風を何といいますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "からっ風"
+        },
+        {
+          "id": "b",
+          "text": "やませ"
+        },
+        {
+          "id": "c",
+          "text": "台風"
+        },
+        {
+          "id": "d",
+          "text": "フェーン"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "やませがふくと、霧や雲で日光がさえぎられて気温が上がらず、稲が育たない冷害が起こることがあります。からっ風は冬に関東地方でふく、かわいた北西の風です。",
+      "hints": [
+        "冷害の原因になる風だよ。"
+      ]
+    },
+    {
+      "id": "q013",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "瀬戸内海に面した地域で、1年を通して雨が少ないのはなぜですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1年中、南から暑い風がふき続けるから"
+        },
+        {
+          "id": "b",
+          "text": "まわりに山がまったくないから"
+        },
+        {
+          "id": "c",
+          "text": "台風がいつも上陸するから"
+        },
+        {
+          "id": "d",
+          "text": "夏は四国山地、冬は中国山地が、しめった季節風をさえぎるから"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "夏の南東の季節風は四国山地に、冬の北西の季節風は中国山地にぶつかって雨や雪をふらせます。山にはさまれた瀬戸内には、かわいた風がとどくので雨が少なくなります。そのため、ため池が多くつくられてきました。",
+      "hints": [
+        "瀬戸内海の北と南には、それぞれどんな山地があるかな？"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "g5-math-geometry-001",
+  "title": "図形の角度と面積",
+  "grade": 5,
+  "subject": "算数",
+  "unit": "角度・面積・体積",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "三角形の3つの角の大きさの和は何度ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "360度"
+        },
+        {
+          "id": "b",
+          "text": "90度"
+        },
+        {
+          "id": "c",
+          "text": "180度"
+        },
+        {
+          "id": "d",
+          "text": "270度"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "どんな三角形でも、3つの角の和は180度です。",
+      "hints": [
+        "三角形の角を切って集めると、一直線になるよ。"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "四角形の4つの角の大きさの和は何度ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "180度"
+        },
+        {
+          "id": "b",
+          "text": "540度"
+        },
+        {
+          "id": "c",
+          "text": "360度"
+        },
+        {
+          "id": "d",
+          "text": "720度"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "四角形は対角線で2つの三角形に分けられるので、180×2＝360度です。",
+      "hints": [
+        "四角形は三角形いくつに分けられるかな？"
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "八角形の8つの角の大きさの和は何度ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1440度"
+        },
+        {
+          "id": "b",
+          "text": "900度"
+        },
+        {
+          "id": "c",
+          "text": "1080度"
+        },
+        {
+          "id": "d",
+          "text": "1260度"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "n角形は1つの頂点から対角線をひくと（n－2）個の三角形に分けられます。八角形は6個なので、180×6＝1080度です。",
+      "hints": [
+        "八角形は三角形いくつに分けられるかな？（角の数－2）"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "正六角形の1つの角の大きさは何度ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "60度"
+        },
+        {
+          "id": "b",
+          "text": "108度"
+        },
+        {
+          "id": "c",
+          "text": "135度"
+        },
+        {
+          "id": "d",
+          "text": "120度"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "六角形の角の和は180×4＝720度。正六角形は6つの角が等しいので、720÷6＝120度です。",
+      "hints": [
+        "まず六角形の角の和を求めよう。"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "二等辺三角形で、頂角（等しい2辺にはさまれた角）が40度のとき、1つの底角は何度ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "40度"
+        },
+        {
+          "id": "b",
+          "text": "70度"
+        },
+        {
+          "id": "c",
+          "text": "140度"
+        },
+        {
+          "id": "d",
+          "text": "50度"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "底角2つの和は180－40＝140度。二等辺三角形の底角は等しいので、140÷2＝70度です。",
+      "hints": [
+        "二等辺三角形の2つの底角は等しいよ。"
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "底辺8cm、高さ5cmの三角形の面積は何cm²ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "40cm²"
+        },
+        {
+          "id": "b",
+          "text": "13cm²"
+        },
+        {
+          "id": "c",
+          "text": "20cm²"
+        },
+        {
+          "id": "d",
+          "text": "26cm²"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "三角形の面積＝底辺×高さ÷2なので、8×5÷2＝20cm²です。",
+      "hints": [
+        "÷2をわすれないでね。"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "底辺7cm、高さ4cmの平行四辺形の面積は何cm²ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "14cm²"
+        },
+        {
+          "id": "b",
+          "text": "11cm²"
+        },
+        {
+          "id": "c",
+          "text": "28cm²"
+        },
+        {
+          "id": "d",
+          "text": "22cm²"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "平行四辺形の面積＝底辺×高さなので、7×4＝28cm²です。",
+      "hints": [
+        "平行四辺形は、切って動かすと長方形になるよ。"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "上底4cm、下底6cm、高さ5cmの台形の面積は何cm²ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "50cm²"
+        },
+        {
+          "id": "b",
+          "text": "120cm²"
+        },
+        {
+          "id": "c",
+          "text": "25cm²"
+        },
+        {
+          "id": "d",
+          "text": "15cm²"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "台形の面積＝（上底＋下底）×高さ÷2なので、（4＋6）×5÷2＝25cm²です。",
+      "hints": [
+        "同じ台形を2つ合わせると平行四辺形になるよ。"
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "対角線の長さが6cmと8cmのひし形の面積は何cm²ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "48cm²"
+        },
+        {
+          "id": "b",
+          "text": "14cm²"
+        },
+        {
+          "id": "c",
+          "text": "24cm²"
+        },
+        {
+          "id": "d",
+          "text": "28cm²"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "ひし形の面積＝対角線×対角線÷2なので、6×8÷2＝24cm²です。",
+      "hints": [
+        "ひし形は、対角線の長さを縦と横にした長方形の半分だよ。"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "直径10cmの円の円周の長さは何cmですか？（円周率は3.14）",
+      "choices": [
+        {
+          "id": "a",
+          "text": "15.7cm"
+        },
+        {
+          "id": "b",
+          "text": "31.4cm"
+        },
+        {
+          "id": "c",
+          "text": "78.5cm"
+        },
+        {
+          "id": "d",
+          "text": "62.8cm"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "円周＝直径×3.14なので、10×3.14＝31.4cmです。",
+      "hints": [
+        "円周は「直径×円周率」だよ。"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "半径5cmの円の面積は何cm²ですか？（円周率は3.14）",
+      "choices": [
+        {
+          "id": "a",
+          "text": "31.4cm²"
+        },
+        {
+          "id": "b",
+          "text": "15.7cm²"
+        },
+        {
+          "id": "c",
+          "text": "78.5cm²"
+        },
+        {
+          "id": "d",
+          "text": "314cm²"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "円の面積＝半径×半径×3.14なので、5×5×3.14＝78.5cm²です。",
+      "hints": [
+        "直径ではなく半径を2回かけるよ。"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "半径6cm、中心角90度のおうぎ形の面積は何cm²ですか？（円周率は3.14）",
+      "choices": [
+        {
+          "id": "a",
+          "text": "113.04cm²"
+        },
+        {
+          "id": "b",
+          "text": "9.42cm²"
+        },
+        {
+          "id": "c",
+          "text": "56.52cm²"
+        },
+        {
+          "id": "d",
+          "text": "28.26cm²"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "中心角90度は円の90/360＝1/4です。6×6×3.14÷4＝28.26cm²です。",
+      "hints": [
+        "90度は、円の何分の1かな？"
+      ]
+    },
+    {
+      "id": "q013",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "1辺10cmの正方形の中に、ぴったり入る円をかきました。正方形から円を取りのぞいた部分の面積は何cm²ですか？（円周率は3.14）",
+      "choices": [
+        {
+          "id": "a",
+          "text": "78.5cm²"
+        },
+        {
+          "id": "b",
+          "text": "100cm²"
+        },
+        {
+          "id": "c",
+          "text": "21.5cm²"
+        },
+        {
+          "id": "d",
+          "text": "68.6cm²"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "円の直径は10cmなので半径は5cm。円の面積は5×5×3.14＝78.5cm²。正方形は100cm²なので、100－78.5＝21.5cm²です。",
+      "hints": [
+        "円の直径は正方形の1辺と同じ長さだよ。"
+      ]
+    },
+    {
+      "id": "q014",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "縦3cm、横4cm、高さ5cmの直方体の体積は何cm³ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "12cm³"
+        },
+        {
+          "id": "b",
+          "text": "60cm³"
+        },
+        {
+          "id": "c",
+          "text": "47cm³"
+        },
+        {
+          "id": "d",
+          "text": "94cm³"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "直方体の体積＝縦×横×高さなので、3×4×5＝60cm³です。",
+      "hints": [
+        "3つの長さをかけ合わせよう。"
+      ]
+    }
+  ]
+}

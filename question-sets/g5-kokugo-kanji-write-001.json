@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "g5-kokugo-kanji-write-001",
+  "title": "同じ読みの漢字の使い分け",
+  "grade": 5,
+  "subject": "国語",
+  "unit": "同音異義語・同訓異字",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「走るタイムをハカる」の「ハカる」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "測る"
+        },
+        {
+          "id": "b",
+          "text": "計る"
+        },
+        {
+          "id": "c",
+          "text": "量る"
+        },
+        {
+          "id": "d",
+          "text": "図る"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "時間や数をはかるときは「計る」を使います。長さ・面積・深さは「測る」、重さ・かさは「量る」、工夫して実現しようとするのは「図る」です。",
+      "hints": [
+        "時計の「計」を使うよ。"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「体重をハカる」の「ハカる」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "計る"
+        },
+        {
+          "id": "b",
+          "text": "量る"
+        },
+        {
+          "id": "c",
+          "text": "測る"
+        },
+        {
+          "id": "d",
+          "text": "図る"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "重さやかさ（体積）をはかるときは「量る」を使います。",
+      "hints": [
+        "「重量」の「量」だよ。"
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「プールの深さをハカる」の「ハカる」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "計る"
+        },
+        {
+          "id": "b",
+          "text": "測る"
+        },
+        {
+          "id": "c",
+          "text": "量る"
+        },
+        {
+          "id": "d",
+          "text": "図る"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "長さ・高さ・深さ・面積をはかるときは「測る」を使います。「測量」の「測」です。",
+      "hints": [
+        "伊能忠敬がした「測量」の「測」だよ。"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「問題の解決をハカる」の「ハカる」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "計る"
+        },
+        {
+          "id": "b",
+          "text": "測る"
+        },
+        {
+          "id": "c",
+          "text": "図る"
+        },
+        {
+          "id": "d",
+          "text": "量る"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "あることが実現するように工夫したり、計画したりするときは「図る」を使います。",
+      "hints": [
+        "「意図」の「図」だよ。"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「国をオサめる」の「オサめる」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "収める"
+        },
+        {
+          "id": "b",
+          "text": "納める"
+        },
+        {
+          "id": "c",
+          "text": "治める"
+        },
+        {
+          "id": "d",
+          "text": "修める"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "国や地域をしずめてととのえることは「治める」です。「政治」の「治」です。",
+      "hints": [
+        "「政治」の「治」だよ。"
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「税金をオサめる」の「オサめる」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "治める"
+        },
+        {
+          "id": "b",
+          "text": "収める"
+        },
+        {
+          "id": "c",
+          "text": "修める"
+        },
+        {
+          "id": "d",
+          "text": "納める"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "お金や品物を決められたところにわたすときは「納める」を使います。「納税」の「納」です。",
+      "hints": [
+        "「納税」の「納」だよ。"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「学問をオサめる」の「オサめる」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "治める"
+        },
+        {
+          "id": "b",
+          "text": "収める"
+        },
+        {
+          "id": "c",
+          "text": "納める"
+        },
+        {
+          "id": "d",
+          "text": "修める"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "学問や技術を身につけることは「修める」です。「修業」「研修」の「修」です。",
+      "hints": [
+        "「研修」の「修」だよ。"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「この薬はよくキく」の「キく」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "効く"
+        },
+        {
+          "id": "b",
+          "text": "利く"
+        },
+        {
+          "id": "c",
+          "text": "聞く"
+        },
+        {
+          "id": "d",
+          "text": "聴く"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "薬などのききめがあらわれるときは「効く」を使います（効果）。「気が利く」「ブレーキが利く」は「利く」です。",
+      "hints": [
+        "「効果」の「効」だよ。"
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「コンサートで音楽をキく」の「キく」に、もっともふさわしい漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "聞く"
+        },
+        {
+          "id": "b",
+          "text": "効く"
+        },
+        {
+          "id": "c",
+          "text": "利く"
+        },
+        {
+          "id": "d",
+          "text": "聴く"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "注意して耳をかたむけてきくときは「聴く」を使います（聴衆・視聴）。自然に耳に入るときは「聞く」です。",
+      "hints": [
+        "「視聴」の「聴」だよ。"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「小学生タイショウの本」の「タイショウ」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "対照"
+        },
+        {
+          "id": "b",
+          "text": "対称"
+        },
+        {
+          "id": "c",
+          "text": "大将"
+        },
+        {
+          "id": "d",
+          "text": "対象"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "はたらきかける相手や目標となるものは「対象」です。「対照」は比べ合わせること、「対称」はつり合っていること（線対称など）です。",
+      "hints": [
+        "「だれに向けた本か」という意味だよ。"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「左右タイショウの図形」の「タイショウ」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "対称"
+        },
+        {
+          "id": "b",
+          "text": "対象"
+        },
+        {
+          "id": "c",
+          "text": "対照"
+        },
+        {
+          "id": "d",
+          "text": "大将"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "図形がつり合っていることは「対称」です。算数の「線対称」「点対称」と同じ字です。",
+      "hints": [
+        "算数で習う「線○○」と同じ字だよ。"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "「成長のカテイを記録する」の「カテイ」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "家庭"
+        },
+        {
+          "id": "b",
+          "text": "仮定"
+        },
+        {
+          "id": "c",
+          "text": "下底"
+        },
+        {
+          "id": "d",
+          "text": "過程"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "ものごとが進んでいく道すじは「過程」です。「仮定」は「仮にそうだとすること」です。",
+      "hints": [
+        "「過ぎていく道のり」という意味の言葉だよ。"
+      ]
+    },
+    {
+      "id": "q013",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「夜がアける」の「アける」に合う漢字はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "開ける"
+        },
+        {
+          "id": "b",
+          "text": "空ける"
+        },
+        {
+          "id": "c",
+          "text": "上げる"
+        },
+        {
+          "id": "d",
+          "text": "明ける"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "夜が終わって明るくなることは「明ける」です。戸などをひらくのは「開ける」、からにするのは「空ける」です。",
+      "hints": [
+        "「明るくなる」の「明」だよ。"
+      ]
+    }
+  ]
+}

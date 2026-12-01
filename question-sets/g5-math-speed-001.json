@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "g5-math-speed-001",
+  "title": "速さ",
+  "grade": 5,
+  "subject": "算数",
+  "unit": "速さ・旅人算・通過算",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "時速60kmの車が3時間走ると、何km進みますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "180km"
+        },
+        {
+          "id": "b",
+          "text": "20km"
+        },
+        {
+          "id": "c",
+          "text": "63km"
+        },
+        {
+          "id": "d",
+          "text": "120km"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "道のり＝速さ×時間なので、60×3＝180kmです。",
+      "hints": [
+        "「はじき」の「は（速さ）×じ（時間）」だよ。"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "240mを4分で歩きました。分速何mですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "分速960m"
+        },
+        {
+          "id": "b",
+          "text": "分速40m"
+        },
+        {
+          "id": "c",
+          "text": "分速60m"
+        },
+        {
+          "id": "d",
+          "text": "分速80m"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "速さ＝道のり÷時間なので、240÷4＝60。分速60mです。",
+      "hints": [
+        "1分あたりに何m進んだかを考えよう。"
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "時速36kmは秒速何mですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "秒速10m"
+        },
+        {
+          "id": "b",
+          "text": "秒速36m"
+        },
+        {
+          "id": "c",
+          "text": "秒速0.6m"
+        },
+        {
+          "id": "d",
+          "text": "秒速600m"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "時速36km＝時速36000m。1時間は3600秒なので、36000÷3600＝秒速10mです。",
+      "hints": [
+        "kmをmに、時間を秒になおそう。1時間＝3600秒だよ。"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "分速80mで1.2km歩くと、何分かかりますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1.5分"
+        },
+        {
+          "id": "b",
+          "text": "96分"
+        },
+        {
+          "id": "c",
+          "text": "15分"
+        },
+        {
+          "id": "d",
+          "text": "150分"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "1.2km＝1200m。時間＝道のり÷速さなので、1200÷80＝15分です。",
+      "hints": [
+        "まず単位をmにそろえよう。"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "秒速15mは時速何kmですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "時速15km"
+        },
+        {
+          "id": "b",
+          "text": "時速900km"
+        },
+        {
+          "id": "c",
+          "text": "時速54km"
+        },
+        {
+          "id": "d",
+          "text": "時速5.4km"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "秒速15mを3600倍すると時速54000m＝時速54kmです。",
+      "hints": [
+        "1時間は何秒かな？"
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "時速4.5kmで40分歩くと、何km進みますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "180km"
+        },
+        {
+          "id": "b",
+          "text": "1.8km"
+        },
+        {
+          "id": "c",
+          "text": "3km"
+        },
+        {
+          "id": "d",
+          "text": "4km"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "40分は40/60＝2/3時間です。4.5×2/3＝3kmです。",
+      "hints": [
+        "40分を「何時間」かになおそう。"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "2.4kmの道を自転車で12分かけて走りました。時速何kmですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "時速20km"
+        },
+        {
+          "id": "b",
+          "text": "時速28.8km"
+        },
+        {
+          "id": "c",
+          "text": "時速12km"
+        },
+        {
+          "id": "d",
+          "text": "時速0.2km"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "2.4÷12＝0.2なので分速0.2km。1時間は60分なので、0.2×60＝時速12kmです。",
+      "hints": [
+        "まず分速を求めてから、60倍しよう。"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "家から1200mはなれた学校まで、行きは分速60m、帰りは分速40mで歩きました。往復の平均の速さは分速何mですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "分速50m"
+        },
+        {
+          "id": "b",
+          "text": "分速45m"
+        },
+        {
+          "id": "c",
+          "text": "分速100m"
+        },
+        {
+          "id": "d",
+          "text": "分速48m"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "行きは1200÷60＝20分、帰りは1200÷40＝30分。往復2400mを50分で歩いたので、2400÷50＝分速48mです。（60＋40）÷2＝50としないように注意。",
+      "hints": [
+        "平均の速さ＝全体の道のり÷全体の時間だよ。"
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "1800mはなれたところにいる2人が、向かい合って同時に出発しました。分速70mと分速80mで歩くと、何分後に出会いますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "180分後"
+        },
+        {
+          "id": "b",
+          "text": "12分後"
+        },
+        {
+          "id": "c",
+          "text": "25分後"
+        },
+        {
+          "id": "d",
+          "text": "10分後"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "向かい合って進むと、2人の間は1分間に70＋80＝150mずつちぢまります。1800÷150＝12分後です。",
+      "hints": [
+        "1分間に、2人の間は何mちぢまるかな？"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "弟が分速60mで家を出発しました。その10分後に、兄が分速90mで同じ道を追いかけました。兄が弟に追いつくのは、兄が出発してから何分後ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "20分後"
+        },
+        {
+          "id": "b",
+          "text": "10分後"
+        },
+        {
+          "id": "c",
+          "text": "30分後"
+        },
+        {
+          "id": "d",
+          "text": "6分後"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "兄が出発するとき、弟は60×10＝600m先にいます。1分間に90－60＝30mずつ差がちぢまるので、600÷30＝20分後です。",
+      "hints": [
+        "兄が出発するとき、2人は何mはなれているかな？"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "長さ120mの列車が秒速20mで走っています。長さ280mの鉄橋をわたり始めてから、わたり終わるまでに何秒かかりますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "14秒"
+        },
+        {
+          "id": "b",
+          "text": "20秒"
+        },
+        {
+          "id": "c",
+          "text": "6秒"
+        },
+        {
+          "id": "d",
+          "text": "8秒"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "鉄橋をわたり終わるまでに、列車の先頭は「鉄橋の長さ＋列車の長さ」＝280＋120＝400m進みます。400÷20＝20秒です。",
+      "hints": [
+        "列車の先頭と最後尾が、どこからどこまで動くか図にかいてみよう。"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "静水では時速10kmで進む船が、流れの速さが時速2kmの川を24km下ります。何時間かかりますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "3時間"
+        },
+        {
+          "id": "b",
+          "text": "2時間24分"
+        },
+        {
+          "id": "c",
+          "text": "1時間30分"
+        },
+        {
+          "id": "d",
+          "text": "2時間"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "下るときは流れにのるので、速さは10＋2＝時速12km。24÷12＝2時間です。上るときは10－2＝時速8kmになります。",
+      "hints": [
+        "川を下るとき、船の速さに流れの速さはたす？ひく？"
+      ]
+    }
+  ]
+}

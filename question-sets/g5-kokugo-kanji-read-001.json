@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "g5-kokugo-kanji-read-001",
+  "title": "漢字の読み",
+  "grade": 5,
+  "subject": "国語",
+  "unit": "漢字の読み",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "「均等」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "きんどう"
+        },
+        {
+          "id": "b",
+          "text": "こんとう"
+        },
+        {
+          "id": "c",
+          "text": "ぎんとう"
+        },
+        {
+          "id": "d",
+          "text": "きんとう"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "「均等（きんとう）」は、差がなく等しいことです。「均」は「ならす・ひとしい」という意味です。",
+      "hints": [
+        "「平均」の「均」だよ。"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "「謝罪」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "しゃさい"
+        },
+        {
+          "id": "b",
+          "text": "じゃざい"
+        },
+        {
+          "id": "c",
+          "text": "しゃぜい"
+        },
+        {
+          "id": "d",
+          "text": "しゃざい"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "「謝罪（しゃざい）」は、自分のあやまちをわびることです。",
+      "hints": [
+        "「感謝」の「謝」と、「罪（つみ）」だよ。"
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "「規律」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "きりつ"
+        },
+        {
+          "id": "b",
+          "text": "きりち"
+        },
+        {
+          "id": "c",
+          "text": "きれつ"
+        },
+        {
+          "id": "d",
+          "text": "ぎりつ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "「規律（きりつ）」は、人の行動のもとになる決まりのことです。",
+      "hints": [
+        "「規則」の「規」と、「法律」の「律」だよ。"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "「素直」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "そちょく"
+        },
+        {
+          "id": "b",
+          "text": "すじき"
+        },
+        {
+          "id": "c",
+          "text": "すなお"
+        },
+        {
+          "id": "d",
+          "text": "もとなお"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "「素直（すなお）」は特別な読み方をする言葉です。ひねくれていないこと、そのまま受け入れることを表します。",
+      "hints": [
+        "「○○な性格」とよく使う言葉だよ。"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「険しい山道」の「険しい」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "きびしい"
+        },
+        {
+          "id": "b",
+          "text": "あやしい"
+        },
+        {
+          "id": "c",
+          "text": "まぶしい"
+        },
+        {
+          "id": "d",
+          "text": "けわしい"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "「険しい（けわしい）」は、かたむきが急で進みにくいようすです。「きびしい」は「厳しい」と書きます。",
+      "hints": [
+        "「危険」の「険」だよ。"
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「店を営む」の「営む」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ととのむ"
+        },
+        {
+          "id": "b",
+          "text": "いとなむ"
+        },
+        {
+          "id": "c",
+          "text": "えいむ"
+        },
+        {
+          "id": "d",
+          "text": "はげむ"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "「営む（いとなむ）」は、仕事や商売を行うことです。音読みは「エイ（営業）」です。",
+      "hints": [
+        "「営業」の「営」を訓読みにすると？"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「快い風」の「快い」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ここちよい"
+        },
+        {
+          "id": "b",
+          "text": "こころよい"
+        },
+        {
+          "id": "c",
+          "text": "かいい"
+        },
+        {
+          "id": "d",
+          "text": "いさぎよい"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "「快い（こころよい）」は、気持ちがよいという意味です。「ここちよい」は「心地よい」と書きます。",
+      "hints": [
+        "送りがなは「い」だけ。「快」の訓読みだよ。"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「群衆」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ぐんしゅ"
+        },
+        {
+          "id": "b",
+          "text": "ぐんしゅう"
+        },
+        {
+          "id": "c",
+          "text": "ぐんじゅう"
+        },
+        {
+          "id": "d",
+          "text": "ぐんしょう"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "「群衆（ぐんしゅう）」は、一か所に集まったたくさんの人々のことです。「衆」は「民衆」「大衆」と同じ「しゅう」です。",
+      "hints": [
+        "「民衆」の「衆」の読み方と同じだよ。"
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「勢いよく走る」の「勢い」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "せいい"
+        },
+        {
+          "id": "b",
+          "text": "いさおい"
+        },
+        {
+          "id": "c",
+          "text": "いきおい"
+        },
+        {
+          "id": "d",
+          "text": "きおい"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "「勢い（いきおい）」は、ものごとが進む強い力のことです。音読みは「セイ（勢力・大勢）」です。",
+      "hints": [
+        "「大勢（おおぜい）」の「勢」の訓読みだよ。"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "「城を築く」の「築く」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "きずく"
+        },
+        {
+          "id": "b",
+          "text": "つくく"
+        },
+        {
+          "id": "c",
+          "text": "ちくく"
+        },
+        {
+          "id": "d",
+          "text": "きづく"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "「築く（きずく）」は、土や石をつみ上げてつくることです。「気づく」とは別の言葉で、かなは「ず」と書きます。",
+      "hints": [
+        "「建築」の「築」。かなづかいにも注意してね。"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "「ご注文を承る」の「承る」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "うけたまわる"
+        },
+        {
+          "id": "b",
+          "text": "しょうる"
+        },
+        {
+          "id": "c",
+          "text": "うけたまる"
+        },
+        {
+          "id": "d",
+          "text": "たまわる"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "「承る（うけたまわる）」は「聞く」「引き受ける」のへりくだった言い方（謙譲語）です。音読みは「ショウ（承知）」です。",
+      "hints": [
+        "お店の人が「ご注文を○○○○○ました」と言うよ。"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "「若干名を募集する」の「若干」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "わかぼし"
+        },
+        {
+          "id": "b",
+          "text": "じゃくかん"
+        },
+        {
+          "id": "c",
+          "text": "じゃっかん"
+        },
+        {
+          "id": "d",
+          "text": "にゃっかん"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "「若干（じゃっかん）」は、「少し」「いくらか」という意味です。",
+      "hints": [
+        "「少し」という意味の言葉だよ。"
+      ]
+    },
+    {
+      "id": "q013",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "「仮病を使う」の「仮病」の読み方はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "かびょう"
+        },
+        {
+          "id": "b",
+          "text": "かりびょう"
+        },
+        {
+          "id": "c",
+          "text": "けびょう"
+        },
+        {
+          "id": "d",
+          "text": "けやまい"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "「仮病（けびょう）」は、病気でないのに病気のふりをすることです。「仮」を「け」と読む特別な読み方です。",
+      "hints": [
+        "「仮」をふつうとはちがう読み方で読むよ。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "g5-math-ratio-001",
+  "title": "割合と比",
+  "grade": 5,
+  "subject": "算数",
+  "unit": "割合・百分率・比",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "800円の30%は何円ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "24円"
+        },
+        {
+          "id": "b",
+          "text": "240円"
+        },
+        {
+          "id": "c",
+          "text": "270円"
+        },
+        {
+          "id": "d",
+          "text": "560円"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "30%は小数で0.3なので、800×0.3＝240円です。",
+      "hints": [
+        "30%を小数になおすと？"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "0.25を百分率で表すと何%ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2.5%"
+        },
+        {
+          "id": "b",
+          "text": "250%"
+        },
+        {
+          "id": "c",
+          "text": "25%"
+        },
+        {
+          "id": "d",
+          "text": "0.25%"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "小数を100倍すると百分率になります。0.25×100＝25%です。",
+      "hints": [
+        "割合の1が100%だよ。"
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "「3割5分」を小数で表すとどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "3.5"
+        },
+        {
+          "id": "b",
+          "text": "0.35"
+        },
+        {
+          "id": "c",
+          "text": "0.035"
+        },
+        {
+          "id": "d",
+          "text": "35"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "1割＝0.1、1分＝0.01なので、3割5分＝0.3＋0.05＝0.35です。",
+      "hints": [
+        "1割は0.1、1分は0.01だよ。"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "2000円の品物を2割引きで買うと、代金は何円ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "400円"
+        },
+        {
+          "id": "b",
+          "text": "1800円"
+        },
+        {
+          "id": "c",
+          "text": "1980円"
+        },
+        {
+          "id": "d",
+          "text": "1600円"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "2割引きは、もとの値段の1－0.2＝0.8倍です。2000×0.8＝1600円。400円は「引かれた金額」なので注意しよう。",
+      "hints": [
+        "2割引きは、もとの何割を払うことになるかな？"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "定員40人のバスに30人が乗っています。乗車率は何%ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "70%"
+        },
+        {
+          "id": "b",
+          "text": "80%"
+        },
+        {
+          "id": "c",
+          "text": "75%"
+        },
+        {
+          "id": "d",
+          "text": "133%"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "割合＝くらべる量÷もとにする量です。もとにする量は定員の40人なので、30÷40＝0.75→75%です。",
+      "hints": [
+        "「もとにする量」は定員と乗っている人数のどちらかな？"
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "ある数の20%が36です。ある数はいくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "7.2"
+        },
+        {
+          "id": "b",
+          "text": "180"
+        },
+        {
+          "id": "c",
+          "text": "72"
+        },
+        {
+          "id": "d",
+          "text": "720"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "もとにする量＝くらべる量÷割合なので、36÷0.2＝180です。180×0.2＝36で確かめられます。",
+      "hints": [
+        "□×0.2＝36の□を求めよう。"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "原価1000円の品物に、原価の3割の利益を見こんで定価をつけました。定価は何円ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "300円"
+        },
+        {
+          "id": "b",
+          "text": "1300円"
+        },
+        {
+          "id": "c",
+          "text": "1030円"
+        },
+        {
+          "id": "d",
+          "text": "1003円"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "定価＝原価×（1＋0.3）＝1000×1.3＝1300円です。",
+      "hints": [
+        "原価の1に、利益の0.3をたそう。"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "原価1000円の品物に原価の3割増しの定価をつけましたが、売れないので定価の2割引きで売りました。利益は何円ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "40円"
+        },
+        {
+          "id": "b",
+          "text": "100円"
+        },
+        {
+          "id": "c",
+          "text": "0円"
+        },
+        {
+          "id": "d",
+          "text": "260円"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "定価は1000×1.3＝1300円。売り値は1300×0.8＝1040円。利益は1040－1000＝40円です。「3割増しから2割引きで1割の利益」と考えると100円になってしまうので注意。もとにする量が変わっているからです。",
+      "hints": [
+        "まず定価、次に売り値を順番に求めよう。"
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "200gの食塩水に16gの食塩がとけています。こさは何%ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "16%"
+        },
+        {
+          "id": "b",
+          "text": "12.5%"
+        },
+        {
+          "id": "c",
+          "text": "8%"
+        },
+        {
+          "id": "d",
+          "text": "0.08%"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "こさ＝食塩の重さ÷食塩水全体の重さなので、16÷200＝0.08→8%です。",
+      "hints": [
+        "わる数は食塩水全体の重さだよ。"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "10%の食塩水300gに、水を200g加えると、こさは何%になりますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "5%"
+        },
+        {
+          "id": "b",
+          "text": "6%"
+        },
+        {
+          "id": "c",
+          "text": "10%"
+        },
+        {
+          "id": "d",
+          "text": "15%"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "食塩の重さは300×0.1＝30g。水を加えても食塩の重さは変わらず、全体が500gになるので、30÷500＝0.06→6%です。",
+      "hints": [
+        "水を加えても、食塩の重さは変わらないよ。"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "400円を、AとBで3：5の比に分けます。Aは何円ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "150円"
+        },
+        {
+          "id": "b",
+          "text": "250円"
+        },
+        {
+          "id": "c",
+          "text": "120円"
+        },
+        {
+          "id": "d",
+          "text": "240円"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "全体を3＋5＝8とすると、1あたり400÷8＝50円。Aは50×3＝150円です。",
+      "hints": [
+        "比の合計はいくつになるかな？"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "18：24を、いちばんかんたんな整数の比にするとどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6：8"
+        },
+        {
+          "id": "b",
+          "text": "9：12"
+        },
+        {
+          "id": "c",
+          "text": "4：3"
+        },
+        {
+          "id": "d",
+          "text": "3：4"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "18と24の最大公約数6でわると、3：4になります。6：8や9：12も等しい比ですが、まだかんたんにできます。",
+      "hints": [
+        "18と24を同じ数でわれるだけわろう。"
+      ]
+    },
+    {
+      "id": "q013",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "兄と弟の持っているお金の比は5：3で、兄は弟より600円多く持っています。兄は何円持っていますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1500円"
+        },
+        {
+          "id": "b",
+          "text": "900円"
+        },
+        {
+          "id": "c",
+          "text": "1200円"
+        },
+        {
+          "id": "d",
+          "text": "1800円"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "比の差は5－3＝2で、これが600円にあたります。1にあたる金額は300円なので、兄は300×5＝1500円です（弟は900円）。",
+      "hints": [
+        "比の「差」がいくらにあたるかを考えよう。"
+      ]
+    }
+  ]
+}

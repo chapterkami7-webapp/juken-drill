@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "g5-math-integer-001",
+  "title": "整数の性質と分数・規則性",
+  "grade": 5,
+  "subject": "算数",
+  "unit": "約数・倍数・分数・規則性",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "12と18の最大公約数はいくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "36"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "12の約数は1,2,3,4,6,12、18の約数は1,2,3,6,9,18。共通する約数（公約数）のうち最大のものは6です。",
+      "hints": [
+        "両方をわり切れるいちばん大きい数だよ。"
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_choice",
+      "difficulty": "basic",
+      "prompt": "4と6の最小公倍数はいくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "12"
+        },
+        {
+          "id": "b",
+          "text": "24"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "4の倍数は4,8,12,…、6の倍数は6,12,…。共通する倍数のうち最小のものは12です。",
+      "hints": [
+        "両方の倍数になる、いちばん小さい数だよ。"
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "36の約数は全部で何個ありますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "9個"
+        },
+        {
+          "id": "b",
+          "text": "8個"
+        },
+        {
+          "id": "c",
+          "text": "6個"
+        },
+        {
+          "id": "d",
+          "text": "12個"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "36の約数は1,2,3,4,6,9,12,18,36の9個です。かけ算のペア（1×36,2×18,3×12,4×9,6×6）で探すと、もれがありません。6×6は同じ数なので1個と数えます。",
+      "hints": [
+        "かけて36になるペアを順に探そう。"
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "1から100までの整数の中に、7の倍数は何個ありますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "14個"
+        },
+        {
+          "id": "b",
+          "text": "15個"
+        },
+        {
+          "id": "c",
+          "text": "13個"
+        },
+        {
+          "id": "d",
+          "text": "7個"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "100÷7＝14あまり2なので、7の倍数は14個（7から98まで）です。",
+      "hints": [
+        "100を7でわってみよう。"
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "縦12cm、横18cmの長方形の紙を、すきまなく同じ大きさの正方形に切り分けます。できるだけ大きい正方形にすると、1辺は何cmですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "3cm"
+        },
+        {
+          "id": "b",
+          "text": "36cm"
+        },
+        {
+          "id": "c",
+          "text": "6cm"
+        },
+        {
+          "id": "d",
+          "text": "2cm"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "正方形の1辺は12でも18でもわり切れる長さなので、公約数です。できるだけ大きくするので、最大公約数の6cmです。",
+      "hints": [
+        "公約数と公倍数、どちらを使うかな？"
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "A駅を6分ごとに出るバスと、8分ごとに出るバスがあります。午前8時に同時に出発したとき、次に同時に出発するのは何時何分ですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "午前8時48分"
+        },
+        {
+          "id": "b",
+          "text": "午前8時24分"
+        },
+        {
+          "id": "c",
+          "text": "午前8時14分"
+        },
+        {
+          "id": "d",
+          "text": "午前8時12分"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "6と8の最小公倍数は24なので、24分後の午前8時24分です。",
+      "hints": [
+        "6と8の最小公倍数を考えよう。"
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "次のうち、素数（1とその数自身しか約数がない数）はどれですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "27"
+        },
+        {
+          "id": "c",
+          "text": "51"
+        },
+        {
+          "id": "d",
+          "text": "29"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "29は1と29でしかわり切れない素数です。21＝3×7、27＝3×9、51＝3×17なので素数ではありません。",
+      "hints": [
+        "3でわり切れる数は、各位の数の和が3の倍数になるよ。"
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "3でわっても5でわっても2あまる2けたの整数のうち、もっとも小さいものはいくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "17"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "32"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "3でも5でもわり切れる数（15の倍数）より2大きい数です。2けたでもっとも小さいのは15＋2＝17。32も条件に合いますが、17のほうが小さいです。",
+      "hints": [
+        "「2を引いた数」が3でも5でもわり切れるよ。"
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "2/3＋1/4を計算するといくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "3/7"
+        },
+        {
+          "id": "b",
+          "text": "3/12"
+        },
+        {
+          "id": "c",
+          "text": "11/12"
+        },
+        {
+          "id": "d",
+          "text": "2/12"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "分母を12にそろえると、8/12＋3/12＝11/12です。分母どうし、分子どうしをたして3/7にしてはいけません。",
+      "hints": [
+        "まず分母をそろえよう（通分）。"
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "3/4÷3/8を計算するといくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "9/32"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "3/2"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "わる数の逆数をかけるので、3/4×8/3＝24/12＝2です。",
+      "hints": [
+        "分数のわり算は、わる数をひっくり返してかけるよ。"
+      ]
+    },
+    {
+      "id": "q011",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "1, 4, 9, 16, 25, □ … と並んでいます。□に入る数はいくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "30"
+        },
+        {
+          "id": "b",
+          "text": "36"
+        },
+        {
+          "id": "c",
+          "text": "34"
+        },
+        {
+          "id": "d",
+          "text": "49"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "1×1, 2×2, 3×3, 4×4, 5×5…と同じ数を2回かけた数が並んでいるので、次は6×6＝36です。",
+      "hints": [
+        "となりどうしの差は3,5,7,9…となっているよ。"
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "2, 5, 8, 11, … と3ずつ増える数の列で、20番目の数はいくつですか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "62"
+        },
+        {
+          "id": "b",
+          "text": "60"
+        },
+        {
+          "id": "c",
+          "text": "59"
+        },
+        {
+          "id": "d",
+          "text": "56"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "1番目の2から、20番目までに3を19回たします。2＋3×19＝59です。3×20にしてしまうミスに注意しよう。",
+      "hints": [
+        "2番目は3を1回、3番目は3を2回たしているよ。"
+      ]
+    },
+    {
+      "id": "q013",
+      "type": "single_choice",
+      "difficulty": "advanced",
+      "prompt": "1から50までの整数のうち、2でも3でもわり切れない数は何個ありますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "8個"
+        },
+        {
+          "id": "b",
+          "text": "17個"
+        },
+        {
+          "id": "c",
+          "text": "33個"
+        },
+        {
+          "id": "d",
+          "text": "25個"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "2の倍数は25個、3の倍数は16個、両方の倍数（6の倍数）は8個。2または3でわり切れる数は25＋16－8＝33個なので、どちらでもわり切れない数は50－33＝17個です。",
+      "hints": [
+        "まず「2か3でわり切れる数」の個数を求めよう。重なりに注意。"
+      ]
+    },
+    {
+      "id": "q014",
+      "type": "single_choice",
+      "difficulty": "standard",
+      "prompt": "奇数と奇数をたすと、答えはかならずどうなりますか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "偶数"
+        },
+        {
+          "id": "b",
+          "text": "奇数"
+        },
+        {
+          "id": "c",
+          "text": "素数"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "奇数は「偶数＋1」と考えられます。奇数＋奇数は、余りの1と1が合わさって2になるので、かならず偶数です（例：3＋5＝8）。",
+      "hints": [
+        "3＋5、7＋9など、いくつか試してみよう。"
+      ]
+    }
+  ]
+}
