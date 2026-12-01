@@ -101,6 +101,10 @@ button { cursor: pointer; touch-action: manipulation; }
 .chip-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 
 .set-card { display: flex; flex-direction: column; gap: 6px; }
+.q-cat { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cat-head { font-size: 1rem; margin: 6px 0 -2px; }
+.sound-btn { min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 600; font-size: .85rem; color: var(--ink); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
 .set-card .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .set-card .btn { margin-top: 6px; }
 
@@ -196,6 +200,7 @@ textarea {
 <noscript><p style="padding:16px">このアプリを使うには JavaScript を有効にしてください。</p></noscript>
 
 <script type="application/json" id="sample-data">{"schemaVersion":"1.0","setId":"sample-g5-social-agriculture","title":"日本の農業（おためし）","grade":5,"subject":"社会","unit":"日本の農業","questions":[{"id":"q001","type":"single_choice","difficulty":"basic","prompt":"広い土地を生かした大規模な畑作が盛んな地域はどこですか？","choices":[{"id":"a","text":"北海道の十勝平野"},{"id":"b","text":"東京都心"},{"id":"c","text":"富士山の山頂付近"},{"id":"d","text":"大阪市の中心部"}],"correctChoiceId":"a","explanation":"十勝平野は平らで広い土地が続くので、大型の機械を使って小麦やじゃがいも、てんさいなどを大規模に育てています。","hints":["広い平野があって、畑が地平線まで続くような地域を考えよう。"]},{"id":"q002","type":"single_choice","difficulty":"basic","prompt":"米の生産量が全国でもっとも多い都道府県はどこですか？","choices":[{"id":"a","text":"沖縄県"},{"id":"b","text":"新潟県"},{"id":"c","text":"東京都"},{"id":"d","text":"香川県"}],"correctChoiceId":"b","explanation":"新潟県は越後平野が広く、雪どけ水が豊富で、夏は昼と夜の気温差が大きいので米づくりに向いています。","hints":["日本海側にあって、冬に雪がたくさん降る県だよ。","「コシヒカリ」で有名な県を思い出そう。"]},{"id":"q003","type":"single_choice","difficulty":"standard","prompt":"宮崎平野や高知平野で盛んな、冬でも暖かい気候を生かして野菜を早い時期に育てて出荷する栽培方法を何といいますか？","choices":[{"id":"a","text":"抑制栽培"},{"id":"b","text":"輪作"},{"id":"c","text":"促成栽培"},{"id":"d","text":"二期作"}],"correctChoiceId":"c","explanation":"「促成」は成長をうながす、という意味です。ほかの産地の野菜が少ない時期に出荷できるので、高い値段で売れます。","hints":["「早く育てる」ことを表す漢字が入っているよ。"]},{"id":"q004","type":"single_choice","difficulty":"standard","prompt":"群馬県の嬬恋村などで、夏でも涼しい高原の気候を生かして、キャベツをほかの産地より遅い時期に出荷する栽培方法を何といいますか？","choices":[{"id":"a","text":"抑制栽培"},{"id":"b","text":"促成栽培"},{"id":"c","text":"近郊農業"},{"id":"d","text":"二毛作"}],"correctChoiceId":"a","explanation":"成長をおさえて（抑制して）出荷の時期を遅らせるので「抑制栽培」です。暑さに弱いキャベツやレタスを、夏に出荷できます。","hints":["前の問題の「早く出荷する」とは反対の考え方だよ。"]},{"id":"q005","type":"single_choice","difficulty":"basic","prompt":"りんごの生産量が全国でもっとも多い都道府県はどこですか？","choices":[{"id":"a","text":"和歌山県"},{"id":"b","text":"鹿児島県"},{"id":"c","text":"千葉県"},{"id":"d","text":"青森県"}],"correctChoiceId":"d","explanation":"りんごは涼しい気候でよく育つ果物です。青森県は全国のりんごの半分以上をつくっています。","hints":["りんごは涼しいところが好きな果物だよ。本州のいちばん北を見てみよう。"]},{"id":"q006","type":"single_choice","difficulty":"standard","prompt":"大都市の近くで、新鮮な野菜や花などを育てて、短い時間で都市に出荷する農業を何といいますか？","choices":[{"id":"a","text":"高原農業"},{"id":"b","text":"近郊農業"},{"id":"c","text":"酪農"},{"id":"d","text":"促成栽培"}],"correctChoiceId":"b","explanation":"都市の「近く（近郊）」で行うので近郊農業です。輸送にかかる時間や費用が少なく、新鮮なまま届けられます。千葉県や茨城県などで盛んです。","hints":["「都市の近く」を表す言葉が名前に入っているよ。"]}]}</script>
+<script type="application/json" id="bundled-geo">{"schemaVersion":"1.0","setId":"g5-social-geography-001","title":"小学5年生 社会 日本の国土と産業 一問一答","grade":5,"subject":"社会","unit":"日本の国土・農業・水産業・工業","questions":[{"id":"q001","type":"single_choice","difficulty":"basic","prompt":"日本の国土のうち、山地はおよそどれくらいをしめていますか？","choices":[{"id":"a","text":"約4分の1"},{"id":"b","text":"約2分の1"},{"id":"c","text":"約4分の3"},{"id":"d","text":"ほぼすべて"}],"correctChoiceId":"c","explanation":"日本は山がとても多く、国土の約4分の3が山地です。だから人が住んだり田畑を作ったりできる平地はせまく、平野や盆地に人や産業が集まっています。","hints":["日本地図を思い出すと、平野より山の色のほうが広いよね。"]},{"id":"q002","type":"single_choice","difficulty":"basic","prompt":"日本でいちばん長い川はどれですか？","choices":[{"id":"a","text":"信濃川"},{"id":"b","text":"利根川"},{"id":"c","text":"石狩川"},{"id":"d","text":"淀川"}],"correctChoiceId":"a","explanation":"信濃川（長野県では千曲川とよばれる）が日本一長い川です。利根川は流域面積（雨が集まる範囲）が日本一の川なので、まぎらわしいけど区別して覚えよう。","hints":["長野県（昔の国の名前は「信濃」）から新潟県へ流れる川だよ。"]},{"id":"q003","type":"single_choice","difficulty":"basic","prompt":"日本でいちばん広い平野はどれですか？","choices":[{"id":"a","text":"濃尾平野"},{"id":"b","text":"石狩平野"},{"id":"c","text":"越後平野"},{"id":"d","text":"関東平野"}],"correctChoiceId":"d","explanation":"関東平野が日本一広い平野です。埼玉県もこの平野の中にあります。広い平地があるので、たくさんの人が住み、都市や工場が集まっています。","hints":["埼玉県や東京都がある平野だよ。"]},{"id":"q004","type":"single_choice","difficulty":"standard","prompt":"日本の川が、世界の大きな川とくらべて「短くて流れが急」なのはなぜですか？","choices":[{"id":"a","text":"雨がほとんど降らないから"},{"id":"b","text":"国土が細長く、山が海の近くまでせまっているから"},{"id":"c","text":"川の水がすべて地下水になるから"},{"id":"d","text":"日本には平野がひとつもないから"}],"correctChoiceId":"b","explanation":"日本は国土が細長く、高い山から海までのきょりが短いので、川は短く、急な坂を一気に流れ下ります。そのため大雨のときは水があふれやすく、ダムや堤防が大切です。","hints":["山のてっぺんから海までのきょりを考えてみよう。"]},{"id":"q005","type":"single_choice","difficulty":"standard","prompt":"冬に日本海側で雪が多くなるのはなぜですか？","choices":[{"id":"a","text":"南東からの季節風が太平洋の水分を運ぶから"},{"id":"b","text":"日本海側には山がまったくないから"},{"id":"c","text":"北西からの季節風が日本海で水分をふくみ、山地にぶつかるから"},{"id":"d","text":"冬になると日本海の水がこおるから"}],"correctChoiceId":"c","explanation":"冬は大陸から北西の季節風がふきます。この風が日本海の上を通るときに水分をふくみ、山地にぶつかって雪をふらせます。山をこえた太平洋側には、かわいた風がふくので晴れの日が多くなります。","hints":["冬の季節風は、どの方角からどの海をわたってくるかな？"]},{"id":"q006","type":"single_choice","difficulty":"basic","prompt":"近年、米の生産量が日本でもっとも多い都道府県はどこですか？","choices":[{"id":"a","text":"新潟県"},{"id":"b","text":"埼玉県"},{"id":"c","text":"沖縄県"},{"id":"d","text":"東京都"}],"correctChoiceId":"a","explanation":"新潟県は越後平野が広がり、信濃川などの豊かな水と、夏の昼と夜の気温差を生かして米作りがさかんです。2位の北海道と合わせて覚えておこう。","hints":["日本一長い川が流れこむ県だよ。"]},{"id":"q007","type":"single_choice","difficulty":"standard","prompt":"宮崎県や高知県で、冬でもあたたかい気候とビニールハウスを使って、なすやピーマンを早い時期に出荷する作り方を何といいますか？","choices":[{"id":"a","text":"抑制栽培"},{"id":"b","text":"促成栽培"},{"id":"c","text":"二毛作"},{"id":"d","text":"養殖"}],"correctChoiceId":"b","explanation":"「促成」は「成長をうながして早める」という意味です。ほかの地域の野菜が少ない時期に出荷するので、高い値段で売れるという工夫です。","hints":["「早める」という意味の漢字が入っているのはどれかな？"]},{"id":"q008","type":"single_choice","difficulty":"standard","prompt":"長野県の野辺山原などの高原で、夏のすずしい気候を生かしてレタスやキャベツを作り、ほかの産地より遅い時期に出荷する作り方を何といいますか？","choices":[{"id":"a","text":"抑制栽培"},{"id":"b","text":"促成栽培"},{"id":"c","text":"栽培漁業"},{"id":"d","text":"輪作"}],"correctChoiceId":"a","explanation":"「抑制」は「おさえて遅らせる」という意味です。レタスやキャベツは暑さに弱いので、夏でもすずしい高原で育て、平地での生産が少ない夏に出荷します。促成栽培とセットで覚えよう。","hints":["前の問題の「早める」と反対の作り方だよ。"]},{"id":"q009","type":"single_choice","difficulty":"standard","prompt":"次のうち、日本の食料自給率（国内で必要な量のうち国内でつくっている割合）がもっとも高いものはどれですか？","choices":[{"id":"a","text":"小麦"},{"id":"b","text":"大豆"},{"id":"c","text":"米"},{"id":"d","text":"果物"}],"correctChoiceId":"c","explanation":"米はほとんどを国内で生産していて、自給率はほぼ100%に近い高さです。一方、小麦や大豆は多くを外国からの輸入にたよっています。パンやみそ、しょうゆの原料も輸入が多いんだね。","hints":["毎日のごはんの原料は、どこで作られているかな？"]},{"id":"q010","type":"single_choice","difficulty":"basic","prompt":"暖流と寒流がぶつかる「潮目（潮境）」が、よい漁場になるのはなぜですか？","choices":[{"id":"a","text":"海の水がとてもきれいで魚がいないから"},{"id":"b","text":"船が通れないので魚がにげないから"},{"id":"c","text":"水温が一年中0度だから"},{"id":"d","text":"魚のえさになるプランクトンが多く、いろいろな魚が集まるから"}],"correctChoiceId":"d","explanation":"潮目には栄養が多く、魚のえさになるプランクトンがたくさん育ちます。暖流の魚も寒流の魚も集まるので、よい漁場になります。三陸沖が有名です。","hints":["魚が集まる場所には、何がたくさんあるかな？"]},{"id":"q011","type":"single_choice","difficulty":"standard","prompt":"魚や貝を卵からかえして、ある程度の大きさまで育ててから海や川に放流し、大きくなってからとる漁業を何といいますか？","choices":[{"id":"a","text":"養殖業"},{"id":"b","text":"栽培漁業"},{"id":"c","text":"遠洋漁業"},{"id":"d","text":"沿岸漁業"}],"correctChoiceId":"b","explanation":"途中で海や川に放すのが栽培漁業、いけすなどで出荷まで育て続けるのが養殖業です。「放流するかどうか」で区別しよう。","hints":["育てた魚を、最後まで人が管理するかどうかがポイントだよ。"]},{"id":"q012","type":"single_choice","difficulty":"advanced","prompt":"1970年代後半から、日本の遠洋漁業の漁獲量が大きくへりました。そのおもな理由として正しいものはどれですか？","choices":[{"id":"a","text":"各国が沿岸から200海里の水域で、外国の漁業を制限するようになったから"},{"id":"b","text":"日本の近くの海に魚がまったくいなくなったから"},{"id":"c","text":"日本人が魚をまったく食べなくなったから"},{"id":"d","text":"漁船がすべて電気で動くようになったから"}],"correctChoiceId":"a","explanation":"多くの国が沿岸から200海里（約370km）を自分の国の水域（排他的経済水域）とし、外国の船が自由に魚をとれなくなりました。また燃料（石油）の値上がりも、遠く外国の海まで行く遠洋漁業にとって大きな打撃でした。","hints":["遠洋漁業は、外国の近くの海まで出かけて魚をとる漁業だね。"]},{"id":"q013","type":"single_choice","difficulty":"basic","prompt":"関東地方の南部から九州地方の北部まで、海ぞいに工業地帯・工業地域が帯のように連なっている地域を何といいますか？","choices":[{"id":"a","text":"シリコンロード"},{"id":"b","text":"北陸工業地域"},{"id":"c","text":"太平洋ベルト"},{"id":"d","text":"日本アルプス"}],"correctChoiceId":"c","explanation":"太平洋ベルトには、京浜・中京・阪神などの工業地帯が集まり、日本の工業生産の多くをしめています。人口の多い大都市も集中しています。","hints":["太平洋側にある、ベルトのような細長い地域だよ。"]},{"id":"q014","type":"single_choice","difficulty":"advanced","prompt":"鉄鋼や石油化学などの大きな工場が、海ぞいに多く建てられているのはなぜですか？","choices":[{"id":"a","text":"工場で働く人が全員船で通勤するから"},{"id":"b","text":"原料の多くを船で輸入し、重い製品を船で運ぶのに便利だから"},{"id":"c","text":"海の近くは土地の値段がいちばん高いから"},{"id":"d","text":"海水だけを原料にして製品を作るから"}],"correctChoiceId":"b","explanation":"日本は鉄鉱石や石油などの原料の多くを外国から船で輸入しています。港の近くに工場があれば、重い原料をすぐに工場へ運べ、できた製品も船で国内外へ運べます。また、広い埋め立て地が作りやすいことも理由のひとつです。","hints":["鉄鉱石や石油は、どこから、何で運ばれてくるかな？"]},{"id":"q015","type":"single_choice","difficulty":"basic","prompt":"自動車工業がとくにさかんで、工業生産額が日本一の都道府県（中京工業地帯の中心）はどこですか？","choices":[{"id":"a","text":"北海道"},{"id":"b","text":"鹿児島県"},{"id":"c","text":"長野県"},{"id":"d","text":"愛知県"}],"correctChoiceId":"d","explanation":"愛知県は豊田市を中心に自動車工業がとてもさかんで、中京工業地帯は製造品出荷額が日本一の工業地帯です。","hints":["名古屋市がある県だよ。"]},{"id":"q016","type":"single_choice","difficulty":"standard","prompt":"自動車工場のまわりには、シートやハンドルなどの部品を作って届ける工場がたくさんあります。このような工場を何といいますか？","choices":[{"id":"a","text":"関連工場"},{"id":"b","text":"製鉄所"},{"id":"c","text":"発電所"},{"id":"d","text":"浄水場"}],"correctChoiceId":"a","explanation":"自動車は約3万個もの部品からできています。関連工場が組み立て工場の近くにあると、必要な部品を必要なときに、すぐ届けることができます。","hints":["組み立て工場と「関係」がある工場だよ。"]},{"id":"q017","type":"single_choice","difficulty":"advanced","prompt":"あるスーパーで、夏に長野県産のレタス、冬に静岡県や茨城県などの平地で作ったレタスが売られていました。この理由としてもっともふさわしいものはどれですか？","choices":[{"id":"a","text":"長野県では冬にしかレタスを食べないから"},{"id":"b","text":"レタスは暑さに弱いので、季節ごとに気候が合う産地から出荷されるから"},{"id":"c","text":"レタスは一年中どこでも同じように育つから"},{"id":"d","text":"静岡県や茨城県は夏に雪がふるから"}],"correctChoiceId":"b","explanation":"レタスはすずしい気候を好む野菜です。夏は高原のすずしい長野県、冬はあたたかい平地の産地というように、季節によって産地をリレーすることで、一年中お店にならびます。資料や身近な場面から理由を考える練習です。","hints":["q008の抑制栽培を思い出してみよう。夏の長野の高原はどんな気候かな？"]},{"id":"q018","type":"single_choice","difficulty":"basic","prompt":"日本の北のはしにある島はどれですか？","choices":[{"id":"a","text":"沖ノ鳥島"},{"id":"b","text":"与那国島"},{"id":"c","text":"南鳥島"},{"id":"d","text":"択捉島"}],"correctChoiceId":"d","explanation":"北のはしは択捉島、南のはしは沖ノ鳥島、東のはしは南鳥島、西のはしは与那国島です。4つセットで覚えると便利だよ。","hints":["北海道の東にある北方領土の島のひとつだよ。"]}]}</script>
 <script>
 (function () {
   "use strict";
@@ -380,6 +385,31 @@ textarea {
     order.unshift(set.setId);
     return existed;
   }
+  // アプリに最初から入っている問題セット。一度入れたものは、消されたあとに勝手に戻さない。
+  var BUNDLED_KEY = "juken-drill.bundled.v1";
+  var BUNDLED_IDS = ["sample-data", "bundled-geo"];
+  function bundledSets() {
+    var out = [];
+    BUNDLED_IDS.forEach(function (eid) {
+      var el = document.getElementById(eid);
+      var r = parseImport(el ? el.textContent : "");
+      if (!r.errors.length) out = out.concat(r.sets);
+    });
+    return out;
+  }
+  function ensureBundled() {
+    var seen = [];
+    try { seen = JSON.parse(window.localStorage.getItem(BUNDLED_KEY) || "[]") || []; } catch (e) { seen = []; }
+    var changed = false;
+    bundledSets().forEach(function (set) {
+      if (seen.indexOf(set.setId) !== -1) return;
+      seen.push(set.setId);
+      if (!library[set.setId]) { library[set.setId] = set; order.push(set.setId); changed = true; }
+    });
+    if (changed) saveLibrary();
+    try { window.localStorage.setItem(BUNDLED_KEY, JSON.stringify(seen)); } catch (e) { /* 保存できない環境 */ }
+  }
+  function missingBundled() { return bundledSets().filter(function (set) { return !library[set.setId]; }); }
   function addSample() {
     var el = document.getElementById("sample-data");
     var r = parseImport(el ? el.textContent : "");
@@ -556,6 +586,70 @@ textarea {
         growth));
   }
 
+  /* ---------- 効果音（Web Audio で作る。音声ファイルは使わない） ----------
+     iPhone の Safari は、画面をタップしたときでないと音を出せないので、
+     最初のタップで音の準備（アンロック）をする。 */
+  var SOUND_KEY = "juken-drill.sound.v1";
+  var soundOn = true;
+  var audioCtx = null;
+  function loadSound() {
+    try { soundOn = window.localStorage.getItem(SOUND_KEY) !== "off"; } catch (e) { soundOn = true; }
+  }
+  function saveSound() {
+    try { window.localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) { /* 保存できない環境 */ }
+  }
+  function getAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try {
+        // iPhone のマナーモード（消音スイッチ）でも鳴るようにする（iOS 17 以降）。止めたいときはアプリの「おと」ボタンで消す。
+        if (navigator.audioSession) navigator.audioSession.type = "playback";
+      } catch (e) { /* 未対応 */ }
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state !== "running" && audioCtx.resume) { try { audioCtx.resume(); } catch (e) { /* 無視 */ } }
+    return audioCtx;
+  }
+  function unlockAudio() {
+    if (!soundOn) return;
+    var ctx = getAudio(); if (!ctx) return;
+    try { // 無音を一瞬だけ鳴らして、iPhone の音声を使えるようにする
+      var b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource();
+      src.buffer = b; src.connect(ctx.destination); src.start(0);
+    } catch (e) { /* 無視 */ }
+  }
+  ["touchend", "click", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
+  });
+  function tone(ctx, freq, start, dur, type, vol) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol || 0.25, start + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(start); o.stop(start + dur + 0.05);
+  }
+  var SOUNDS = {
+    good: [[988, 0, .16, "sine"], [1319, .12, .32, "sine"]],                    // ピンポーン
+    miss: [[220, 0, .22, "square", .08], [185, .2, .32, "square", .08]],          // ブッブー（小さめ）
+    finish: [[523, 0, .14], [659, .12, .14], [784, .24, .3]],                     // ドミソ
+    levelup: [[523, 0, .12], [659, .1, .12], [784, .2, .12], [1047, .3, .45], [1319, .3, .45, "triangle", .12]]
+  };
+  function playSound(name) {
+    if (!soundOn) return;
+    var ctx = getAudio(); if (!ctx || !SOUNDS[name]) return;
+    try {
+      var t0 = ctx.currentTime + 0.03;
+      SOUNDS[name].forEach(function (n) { tone(ctx, n[0], t0 + n[1], n[2], n[3], n[4]); });
+    } catch (e) { /* 音が出せなくても学習は続ける */ }
+  }
+  function soundButton() {
+    return h("button", { class: "sound-btn", type: "button", "aria-pressed": String(soundOn), text: soundOn ? "🔊 おと オン" : "🔇 おと オフ",
+      onclick: function () { soundOn = !soundOn; saveSound(); if (soundOn) playSound("good"); draw(); } });
+  }
+
   /* ---------- state ---------- */
   var state = { screen: "home", subject: "すべて", quiz: null, manageMsg: null, pendingDelete: null, pendingImport: null };
 
@@ -588,7 +682,8 @@ textarea {
     order.forEach(function (id) { var s = library[id].subject; if (subjects.indexOf(s) === -1) subjects.push(s); });
     if (subjects.indexOf(state.subject) === -1) state.subject = "すべて";
 
-    var nodes = [topbar(h("button", { class: "link-btn", type: "button", text: "おうちの人へ", onclick: function () { state.screen = "manage"; state.manageMsg = null; draw(); } })), petPanel()];
+    var nodes = [topbar(h("div", { class: "top-actions" }, soundButton(),
+      h("button", { class: "link-btn", type: "button", text: "おうちの人へ", onclick: function () { state.screen = "manage"; state.manageMsg = null; draw(); } }))), petPanel()];
 
     if (!order.length) {
       nodes.push(h("div", { class: "panel" },
@@ -598,16 +693,19 @@ textarea {
     }
 
     nodes.push(h("p", { class: "muted", text: "やりたい問題セットをえらぼう。時間制限はないよ。" }));
-    if (subjects.length > 2) {
+    if (subjects.length > 1) {
       nodes.push(h("div", { class: "chips", role: "group", "aria-label": "教科でしぼりこむ" },
         subjects.map(function (s) {
           return h("button", { class: "chip-btn", type: "button", "aria-pressed": String(state.subject === s), text: s,
             onclick: function () { state.subject = s; draw(); } });
         })));
     }
+    subjects.slice(1).forEach(function (subj) {
+      if (state.subject !== "すべて" && subj !== state.subject) return;
+      nodes.push(h("h2", { class: "cat-head", text: subj }));
     order.forEach(function (id) {
       var s = library[id];
-      if (state.subject !== "すべて" && s.subject !== state.subject) return;
+      if (s.subject !== subj) return;
       nodes.push(h("section", { class: "panel set-card" },
         h("div", { class: "meta" },
           h("span", { class: "chip", text: s.subject }),
@@ -616,6 +714,7 @@ textarea {
         h("h2", { text: s.title }),
         s.unit ? h("p", { class: "fine", text: s.unit }) : null,
         h("button", { class: "btn", type: "button", text: "はじめる", onclick: function () { startRound(id, null); } })));
+    });
     });
     return nodes;
   }
@@ -634,6 +733,7 @@ textarea {
 
     var nodes = [
       h("div", { class: "topbar" }, h("span", { class: "fine", text: set.title + (qz.isRetry ? "（まちがえた問題）" : "") }), quitArea),
+      h("div", { class: "q-cat" }, h("span", { class: "chip", text: set.subject }), set.unit ? h("span", { class: "fine", text: set.unit }) : null),
       h("div", { class: "progress" },
         h("div", { class: "line" },
           h("span", { class: "count", text: (qz.index + 1) + " / " + total + " 問" }),
@@ -694,6 +794,7 @@ textarea {
     if (item.correct) { qz.streak++; if (qz.streak > qz.bestStreak) qz.bestStreak = qz.streak; }
     else qz.streak = 0;
     petRecord(item.correct);
+    playSound(item.correct ? "good" : "miss");
     var keepY = window.scrollY;
     draw();
     window.scrollTo(0, keepY);
@@ -707,7 +808,12 @@ textarea {
     if (qz.index !== fromIndex) return;           // 連打で2問進まない
     if (qz.items[qz.index].chosen === null) return;
     if (qz.index < qz.items.length - 1) { qz.index++; qz.confirmQuit = false; draw(); }
-    else { state.screen = "result"; draw(); }
+    else {
+      state.screen = "result";
+      var qz2 = state.quiz;
+      playSound(petStage(pet.xp) > qz2.petBefore.stage ? "levelup" : "finish");
+      draw();
+    }
   }
 
   function viewResult() {
@@ -832,9 +938,10 @@ textarea {
       h("section", { class: "panel" },
         h("h3", { text: "入っている問題セット（" + order.length + "）" }),
         list.length ? list : h("p", { class: "fine", text: "まだありません。" }),
-        library["sample-g5-social-agriculture"] ? null :
-          h("button", { class: "btn small quiet", type: "button", text: "おためしセットを入れ直す", onclick: function () {
-            addSample(); state.manageMsg = { ok: true, title: "おためしセットを入れました。" }; draw(); } })),
+        missingBundled().length ?
+          h("button", { class: "btn small quiet", type: "button", text: "最初から入っている問題セットを入れ直す", onclick: function () {
+            missingBundled().forEach(function (set) { library[set.setId] = set; order.push(set.setId); });
+            saveLibrary(); state.manageMsg = { ok: true, title: "最初から入っている問題セットを入れました。" }; draw(); } }) : null),
       h("p", { class: "fine", text: "問題と取り込んだデータは、この端末のこのブラウザの中だけに保存されます。ほかの端末とは共有されません。" })
     ];
   }
@@ -879,6 +986,8 @@ textarea {
   try {
     loadPet();
     loadLibrary();
+    ensureBundled();
+    loadSound();
     draw();
   } catch (e) {
     app.textContent = "";
